@@ -84,3 +84,20 @@ includes arrivals before any simultaneous consumption.
 | `tokentempo/benchmark_cases.py` | Provide reproducible sparse and dense rational replay workloads. |
 | `tokentempo/replay_audit.py` | Check complete history and inventory against an independent recurrence and token counts. |
 | `tokentempo/benchmark.py` | Measure complete replay and inventory on reproducible workloads with output checks. |
+
+## Offline XML replay journal
+
+A `replay` document contains ordered `window` elements with a `first`
+inclusive round and a `stop` exclusive round. The windows form a contiguous
+prefix of the run. Each contains one `fire` per station per round and its
+critical `cause` children. The `time` attribute uses an exact rational
+string. An order or channel cause carries the upstream station and round.
+The XML encoder writes UTF-8 and escapes station and channel names. Document
+type declarations and mixed text are outside the journal format.
+
+The auditor obtains the network and release clocks independently of the
+journal. It checks the window coverage, recurrence and all equal-time
+causes using the standard replay verifier. The verified window records
+follow document order. The offline workflow publishes only after the
+entire journal has passed. Syntax failures and contradictions in a
+well-formed journal have separate exit codes.

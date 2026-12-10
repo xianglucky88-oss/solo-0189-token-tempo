@@ -55,3 +55,20 @@ a separate process invocation on macOS and Linux. Compare elapsed times on the s
 interpreter using the same workload and round count.
 
 See [PROJECT_SPEC.md](PROJECT_SPEC.md) for input contracts and limits.
+
+## XML replay journal
+
+Use the journal when a scheduler needs to export observed firing windows to
+an offline auditor. Each verified record retains the firing times and every
+tied critical cause. The auditor reads the complete document before issuing
+any records. A trailing XML error or a replay inconsistency declines the
+whole journal.
+
+```sh
+python3 -m tokentempo.journal_demo fan-in write --rounds 12 --window 4 > /tmp/tempo.xml
+python3 -m tokentempo.journal_demo fan-in verify < /tmp/tempo.xml
+```
+
+Applications can use `journal_export.write_journal` and
+`journal_check.inspect_journal` with a binary file-like object and an
+existing network and release plan.
