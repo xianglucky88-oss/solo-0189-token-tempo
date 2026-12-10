@@ -35,6 +35,14 @@
     {
       "workflow_id": "ratio",
       "command": "python3 -m tokentempo.demo ratio"
+    },
+    {
+      "workflow_id": "benchmark-pipeline",
+      "command": "python3 -m tokentempo.benchmark pipeline --rounds 12 --repeats 2"
+    },
+    {
+      "workflow_id": "benchmark-fan-in",
+      "command": "python3 -m tokentempo.benchmark fan-in --rounds 12 --repeats 2"
     }
   ]
 }

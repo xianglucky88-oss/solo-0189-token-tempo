@@ -37,4 +37,21 @@ print(throughput(network).period_floor)
 | `python3 -m tokentempo.demo limits` | 前缀保持可复算且未扫描时周期保持未定 |
 | `python3 -m tokentempo.demo ratio` | 精确有理周期有可复算的相位证书，临界区域覆盖全部同周期反馈通道 |
 
+## Replay and inventory benchmark
+
+Run the full replay and inventory workflow on a sparse pipeline or a
+high-fan-in graph with rational clocks and feedback credits:
+
+```sh
+python3 -m tokentempo.benchmark pipeline --rounds 120 --repeats 5
+python3 -m tokentempo.benchmark fan-in --rounds 240 --repeats 7 --profile
+python3 -m tokentempo.benchmark fan-in --rounds 240 --memory
+```
+
+The reports include every timing sample, phase medians, workload size,
+interpreter details and an output signature. `--profile` runs a separate
+profile and prints it to stderr. `--memory` reports peak resident memory in
+a separate process invocation on macOS and Linux. Compare elapsed times on the same host and
+interpreter using the same workload and round count.
+
 See [PROJECT_SPEC.md](PROJECT_SPEC.md) for input contracts and limits.

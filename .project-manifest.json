@@ -284,6 +284,33 @@
       "entries": [
         "order"
       ]
+    },
+    {
+      "id": "benchmark_cases",
+      "path": "tokentempo/benchmark_cases.py",
+      "responsibility": "Provide reproducible sparse and dense rational replay workloads.",
+      "entries": [
+        "pipeline",
+        "fan_in"
+      ]
+    },
+    {
+      "id": "replay_audit",
+      "path": "tokentempo/replay_audit.py",
+      "responsibility": "Check complete history and inventory against an independent recurrence and token counts.",
+      "entries": [
+        "check"
+      ]
+    },
+    {
+      "id": "benchmark",
+      "path": "tokentempo/benchmark.py",
+      "responsibility": "Measure complete replay and inventory on reproducible workloads with output checks.",
+      "entries": [
+        "measure",
+        "measure_peak_rss",
+        "main"
+      ]
     }
   ],
   "workflows": [
@@ -420,6 +447,46 @@
         "components",
         "deadlock",
         "potentials"
+      ]
+    },
+    {
+      "id": "benchmark-pipeline",
+      "name": "Measure sparse pipeline replay and inventory",
+      "entry": "measure",
+      "success": "The sparse workload reports full replay and inventory timings with a stable checked result.",
+      "failure": "Timing samples are invalid when the returned event or inventory output fails reconciliation.",
+      "verification": "python3 -m tokentempo.benchmark pipeline --rounds 12 --repeats 2",
+      "steps": [
+        "Run the sparse pipeline and collect phase timings.",
+        "Verify event and inventory results and compare signatures."
+      ],
+      "module_ids": [
+        "benchmark",
+        "benchmark_cases",
+        "replay_audit",
+        "replay",
+        "buffers",
+        "verify"
+      ]
+    },
+    {
+      "id": "benchmark-fan-in",
+      "name": "Measure high-fan-in replay and inventory",
+      "entry": "measure",
+      "success": "The high-fan-in workload reports full replay and inventory timings with a stable checked result.",
+      "failure": "Timing samples are invalid when exact release times, tied causes or inventory do not reconcile.",
+      "verification": "python3 -m tokentempo.benchmark fan-in --rounds 12 --repeats 2",
+      "steps": [
+        "Run the high-fan-in graph and collect phase timings.",
+        "Verify event and inventory results and compare signatures."
+      ],
+      "module_ids": [
+        "benchmark",
+        "benchmark_cases",
+        "replay_audit",
+        "replay",
+        "buffers",
+        "verify"
       ]
     }
   ],

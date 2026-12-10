@@ -22,6 +22,27 @@ Replay records co-critical causes and evaluates deadline violations. Channel inv
 
 `optimal_period` uses integer Bellman–Ford separation to avoid simple-cycle enumeration. Each unsuccessful feasibility probe yields a concrete cycle lower bound. Once the interval is narrower than the gap between distinct admissible scaled ratios, the solver verifies the exact period with a phase certificate. The strongly connected components of tight edges recover all critical channels, including parallel arcs and tied cycles. `max_probes` bounds the search; a converged result uses one additional certificate pass.
 
+## Replay and inventory benchmark
+
+The benchmark times the public replay and inventory calls from an already
+constructed graph through materialization of both results. Each sample
+includes the full event history and every channel inventory timeline. The
+initial warm-up, independent checks, output signature and optional profiler
+run outside the timing samples. Total, replay and inventory timings are
+reported in nanoseconds. Each phase uses its own median, so the phase medians
+may sum to a different value from the median total. `--memory` captures
+peak resident bytes for a single process run through output materialization,
+including interpreter startup and workload setup, before any validation.
+The pre-workflow high-water mark is also reported as context.
+
+The `pipeline` case has sparse forward dependencies and local credit returns.
+The `fan-in` case has denser predecessor sets, rational delays with mixed
+denominators, and return credits to upstream stations. The same cases work
+with zero rounds and with bounded prefixes up to the ordinary replay event
+budget. Validation recomputes earliest firing times and tied causes, and
+checks channel peaks, final inventory and all timeline points. Peak inventory
+includes arrivals before any simultaneous consumption.
+
 ## Module map
 
 | Module | Responsibility |
@@ -60,3 +81,6 @@ Replay records co-critical causes and evaluates deadline violations. Channel inv
 | `tokentempo/ratio_oracle.py` | Bellman–Ford feasibility and a concrete positive-feedback witness. |
 | `tokentempo/critical_region.py` | Identify all channels in period-attaining cycles from tight phase edges. |
 | `tokentempo/ratio_period.py` | Certify maximum cycle ratio without enumerating feedback cycles. |
+| `tokentempo/benchmark_cases.py` | Provide reproducible sparse and dense rational replay workloads. |
+| `tokentempo/replay_audit.py` | Check complete history and inventory against an independent recurrence and token counts. |
+| `tokentempo/benchmark.py` | Measure complete replay and inventory on reproducible workloads with output checks. |
