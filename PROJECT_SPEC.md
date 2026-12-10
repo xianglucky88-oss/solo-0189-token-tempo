@@ -1,0 +1,55 @@
+# Token Tempo 算法规格
+
+为反复启动的流水线计算带初始令牌的事件依赖、周期吞吐上界、关键瓶颈及上线变更后的延迟。
+
+## Timing semantics
+
+A channel has a nonnegative rational delay and integer initial token stock. Firing consumes one incoming token per channel and creates one outgoing token after its delay. Station firing times are nondecreasing and can have external release constraints.
+
+## Replay
+
+An event with index `i` on the destination uses upstream event `i - tokens` once initial tokens run out. Zero-token links define same-round precedence. A zero-token cycle deadlocks even when all delays on that cycle are zero.
+
+## Period certificate
+
+The delay-to-token ratio of each feedback ring is a lower bound on the feasible period. Exactness is certified by a feasible station phase assignment. A bounded cycle scan can return an incomplete bottleneck set. The throughput API models the internal graph. External release clocks apply to finite replay.
+
+## Diagnostics and scale
+
+Replay records co-critical causes and evaluates deadline violations. Channel inventory accounts for arrivals before consumption at equal times. The event budget limits replay size, and exhaustive simple-cycle search can be expensive on dense graphs.
+
+## Module map
+
+| Module | Responsibility |
+| --- | --- |
+| `tokentempo/adjacency.py` | Stable channel incidence indexed by station and direction. |
+| `tokentempo/aggregate.py` | Summarize how frequently each physical channel constrains a destination. |
+| `tokentempo/aligned.py` | Compare exact event delays between two finite deployment replays. |
+| `tokentempo/bottleneck.py` | Validate a concrete cycle witness independently from the cycle enumerator. |
+| `tokentempo/buffers.py` | Audit channel inventory, counting arrivals before any simultaneous consumption. |
+| `tokentempo/channels.py` | Named delayed dependence with initial available tokens. |
+| `tokentempo/clock.py` | Rational time coordinates for exact cycle and replay comparisons. |
+| `tokentempo/components.py` | Find strongly connected components before feedback-cycle analysis. |
+| `tokentempo/conservation.py` | Check releases and firings against end-to-end inventory conservation. |
+| `tokentempo/critical.py` | Classify channel slack on a proven periodic phase assignment. |
+| `tokentempo/cycles.py` | Enumerate concrete feedback cycles with a strict edge-expansion budget. |
+| `tokentempo/deadlines.py` | Check hard event deadlines against a complete finite replay. |
+| `tokentempo/deadlock.py` | Return a genuine initial token-free cycle, excluding merely blocked dependants. |
+| `tokentempo/event.py` | Record actual firing time and every co-critical incoming cause. |
+| `tokentempo/event_budget.py` | Translate a fixed event budget to a complete prefix of the same network. |
+| `tokentempo/event_window.py` | Extract events fired in a half-open physical time interval. |
+| `tokentempo/history.py` | Published replay prefix with immutable per-event access. |
+| `tokentempo/metrics.py` | Distinguish startup latency from observed cadence in the simulated horizon. |
+| `tokentempo/model.py` | Directed timed event graph with immutable names and channel order. |
+| `tokentempo/period.py` | Express the feedback lower bound as delay per aggregate token. |
+| `tokentempo/periodic.py` | Generate exact steady-phase timestamps only from proven feasible periods. |
+| `tokentempo/potentials.py` | Produce a verifiable max-plus feasibility certificate for a candidate period. |
+| `tokentempo/predecessors.py` | Translate channel tokens into upstream round references. |
+| `tokentempo/release.py` | Nondecreasing per-station release constraints in the external time domain. |
+| `tokentempo/replay.py` | Compute the least feasible firing schedule by dependency order. |
+| `tokentempo/scenario.py` | Apply explicit channel revisions without changing station identities. |
+| `tokentempo/sensitivity.py` | Re-evaluate individual channel changes with a separate feasibility boundary. |
+| `tokentempo/throughput.py` | Find a critical period with independent proof and partial lower bounds. |
+| `tokentempo/trace.py` | Trace all tied causes or select one reproducible critical chain. |
+| `tokentempo/verify.py` | Validate a replay and its causes against the independent recurrence. |
+| `tokentempo/zero_delay.py` | Order same-round dependencies with Kahn's algorithm. |

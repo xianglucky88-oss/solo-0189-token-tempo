@@ -1,0 +1,36 @@
+{
+  "project_shape": "library",
+  "language": "Python",
+  "runtime": "Python 3.11.2",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q tokentempo",
+  "workflow_checks": [
+    {
+      "workflow_id": "replay",
+      "command": "python3 -m tokentempo.demo replay"
+    },
+    {
+      "workflow_id": "throughput",
+      "command": "python3 -m tokentempo.demo throughput"
+    },
+    {
+      "workflow_id": "deadlock",
+      "command": "python3 -m tokentempo.demo deadlock"
+    },
+    {
+      "workflow_id": "revisions",
+      "command": "python3 -m tokentempo.demo revisions"
+    },
+    {
+      "workflow_id": "buffers",
+      "command": "python3 -m tokentempo.demo buffers"
+    },
+    {
+      "workflow_id": "limits",
+      "command": "python3 -m tokentempo.demo limits"
+    }
+  ]
+}

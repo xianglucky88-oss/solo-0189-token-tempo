@@ -1,0 +1,39 @@
+# Token Tempo
+
+Token Tempo computes finite replay and periodic throughput for repeated event graphs. It supports analysis of pipelines with feedback dependencies, including initial inventory and startup delays.
+
+## Run locally
+
+Use Python **3.11.2**. The library uses the standard library and runs offline. Run commands from the repository root.
+
+```sh
+python3 --version
+python3 -m compileall -q tokentempo
+python3 -m tokentempo.demo replay
+```
+
+## Python example
+
+```python
+from tokentempo import Channel, Network, replay, throughput
+
+network = Network(('encode', 'flush'), (
+    Channel('forward', 'encode', 'flush', 3),
+    Channel('reuse', 'flush', 'encode', 2, 2),
+))
+assert replay(network, 4).rounds == 4
+print(throughput(network).period_floor)
+```
+
+## Workflows
+
+| Command | Check |
+| --- | --- |
+| `python3 -m tokentempo.demo replay` | 事件时刻和可达关键链可独立重算 |
+| `python3 -m tokentempo.demo throughput` | 5/2 的最小周期具有临界见证与合法相位 |
+| `python3 -m tokentempo.demo deadlock` | 报告形成闭环的两条通道 |
+| `python3 -m tokentempo.demo revisions` | 尾部时刻改善，移除令牌会被识别为死锁 |
+| `python3 -m tokentempo.demo buffers` | 同一时刻先到后取且期末库存守恒 |
+| `python3 -m tokentempo.demo limits` | 前缀保持可复算且未扫描时周期保持未定 |
+
+See [PROJECT_SPEC.md](PROJECT_SPEC.md) for input contracts and limits.

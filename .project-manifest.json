@@ -1,0 +1,386 @@
+{
+  "name": "solo-0189-token-tempo",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "adjacency",
+      "path": "tokentempo/adjacency.py",
+      "responsibility": "Stable channel incidence indexed by station and direction.",
+      "entries": [
+        "adjacency"
+      ]
+    },
+    {
+      "id": "aggregate",
+      "path": "tokentempo/aggregate.py",
+      "responsibility": "Summarize how frequently each physical channel constrains a destination.",
+      "entries": [
+        "cause_counts"
+      ]
+    },
+    {
+      "id": "aligned",
+      "path": "tokentempo/aligned.py",
+      "responsibility": "Compare exact event delays between two finite deployment replays.",
+      "entries": [
+        "compare"
+      ]
+    },
+    {
+      "id": "bottleneck",
+      "path": "tokentempo/bottleneck.py",
+      "responsibility": "Validate a concrete cycle witness independently from the cycle enumerator.",
+      "entries": [
+        "valid_cycle"
+      ]
+    },
+    {
+      "id": "buffers",
+      "path": "tokentempo/buffers.py",
+      "responsibility": "Audit channel inventory, counting arrivals before any simultaneous consumption.",
+      "entries": [
+        "inventory"
+      ]
+    },
+    {
+      "id": "channels",
+      "path": "tokentempo/channels.py",
+      "responsibility": "Named delayed dependence with initial available tokens.",
+      "entries": [
+        "Channel"
+      ]
+    },
+    {
+      "id": "clock",
+      "path": "tokentempo/clock.py",
+      "responsibility": "Rational time coordinates for exact cycle and replay comparisons.",
+      "entries": [
+        "time"
+      ]
+    },
+    {
+      "id": "components",
+      "path": "tokentempo/components.py",
+      "responsibility": "Find strongly connected components before feedback-cycle analysis.",
+      "entries": [
+        "components"
+      ]
+    },
+    {
+      "id": "conservation",
+      "path": "tokentempo/conservation.py",
+      "responsibility": "Check releases and firings against end-to-end inventory conservation.",
+      "entries": [
+        "conserve"
+      ]
+    },
+    {
+      "id": "critical",
+      "path": "tokentempo/critical.py",
+      "responsibility": "Classify channel slack on a proven periodic phase assignment.",
+      "entries": [
+        "channel_slack"
+      ]
+    },
+    {
+      "id": "cycles",
+      "path": "tokentempo/cycles.py",
+      "responsibility": "Enumerate concrete feedback cycles with a strict edge-expansion budget.",
+      "entries": [
+        "CycleScan",
+        "scan"
+      ]
+    },
+    {
+      "id": "deadlines",
+      "path": "tokentempo/deadlines.py",
+      "responsibility": "Check hard event deadlines against a complete finite replay.",
+      "entries": [
+        "violations"
+      ]
+    },
+    {
+      "id": "deadlock",
+      "path": "tokentempo/deadlock.py",
+      "responsibility": "Return a genuine initial token-free cycle, excluding merely blocked dependants.",
+      "entries": [
+        "Deadlock",
+        "witness"
+      ]
+    },
+    {
+      "id": "event",
+      "path": "tokentempo/event.py",
+      "responsibility": "Record actual firing time and every co-critical incoming cause.",
+      "entries": [
+        "Label",
+        "Cause",
+        "Event"
+      ]
+    },
+    {
+      "id": "event_budget",
+      "path": "tokentempo/event_budget.py",
+      "responsibility": "Translate a fixed event budget to a complete prefix of the same network.",
+      "entries": [
+        "bounded_prefix"
+      ]
+    },
+    {
+      "id": "event_window",
+      "path": "tokentempo/event_window.py",
+      "responsibility": "Extract events fired in a half-open physical time interval.",
+      "entries": [
+        "window"
+      ]
+    },
+    {
+      "id": "history",
+      "path": "tokentempo/history.py",
+      "responsibility": "Published replay prefix with immutable per-event access.",
+      "entries": [
+        "History"
+      ]
+    },
+    {
+      "id": "metrics",
+      "path": "tokentempo/metrics.py",
+      "responsibility": "Distinguish startup latency from observed cadence in the simulated horizon.",
+      "entries": [
+        "observed"
+      ]
+    },
+    {
+      "id": "model",
+      "path": "tokentempo/model.py",
+      "responsibility": "Directed timed event graph with immutable names and channel order.",
+      "entries": [
+        "Network"
+      ]
+    },
+    {
+      "id": "period",
+      "path": "tokentempo/period.py",
+      "responsibility": "Express the feedback lower bound as delay per aggregate token.",
+      "entries": [
+        "Cycle",
+        "summarize"
+      ]
+    },
+    {
+      "id": "periodic",
+      "path": "tokentempo/periodic.py",
+      "responsibility": "Generate exact steady-phase timestamps only from proven feasible periods.",
+      "entries": [
+        "steady"
+      ]
+    },
+    {
+      "id": "potentials",
+      "path": "tokentempo/potentials.py",
+      "responsibility": "Produce a verifiable max-plus feasibility certificate for a candidate period.",
+      "entries": [
+        "certificate",
+        "valid"
+      ]
+    },
+    {
+      "id": "predecessors",
+      "path": "tokentempo/predecessors.py",
+      "responsibility": "Translate channel tokens into upstream round references.",
+      "entries": [
+        "lower_bounds"
+      ]
+    },
+    {
+      "id": "release",
+      "path": "tokentempo/release.py",
+      "responsibility": "Nondecreasing per-station release constraints in the external time domain.",
+      "entries": [
+        "Release"
+      ]
+    },
+    {
+      "id": "replay",
+      "path": "tokentempo/replay.py",
+      "responsibility": "Compute the least feasible firing schedule by dependency order.",
+      "entries": [
+        "replay"
+      ]
+    },
+    {
+      "id": "scenario",
+      "path": "tokentempo/scenario.py",
+      "responsibility": "Apply explicit channel revisions without changing station identities.",
+      "entries": [
+        "revise"
+      ]
+    },
+    {
+      "id": "sensitivity",
+      "path": "tokentempo/sensitivity.py",
+      "responsibility": "Re-evaluate individual channel changes with a separate feasibility boundary.",
+      "entries": [
+        "proposals"
+      ]
+    },
+    {
+      "id": "throughput",
+      "path": "tokentempo/throughput.py",
+      "responsibility": "Find a critical period with independent proof and partial lower bounds.",
+      "entries": [
+        "Throughput",
+        "throughput"
+      ]
+    },
+    {
+      "id": "trace",
+      "path": "tokentempo/trace.py",
+      "responsibility": "Trace all tied causes or select one reproducible critical chain.",
+      "entries": [
+        "critical_chain",
+        "causal_closure"
+      ]
+    },
+    {
+      "id": "verify",
+      "path": "tokentempo/verify.py",
+      "responsibility": "Validate a replay and its causes against the independent recurrence.",
+      "entries": [
+        "verify"
+      ]
+    },
+    {
+      "id": "zero_delay",
+      "path": "tokentempo/zero_delay.py",
+      "responsibility": "Order same-round dependencies with Kahn's algorithm.",
+      "entries": [
+        "order"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "replay",
+      "name": "按同轮拓扑计算发射最早时间",
+      "entry": "replay",
+      "success": "事件时刻和可达关键链可独立重算",
+      "failure": "反馈令牌引用正确的历史轮次",
+      "verification": "python3 -m tokentempo.demo replay",
+      "steps": [
+        "按同轮拓扑计算发射最早时间",
+        "记录所有并列前驱"
+      ],
+      "module_ids": [
+        "replay",
+        "release",
+        "predecessors",
+        "history",
+        "trace",
+        "verify"
+      ]
+    },
+    {
+      "id": "throughput",
+      "name": "按分量扫描反馈环",
+      "entry": "throughput",
+      "success": "5/2 的最小周期具有临界见证与合法相位",
+      "failure": "扫描预算不足时只能凭相位验证宣布精确",
+      "verification": "python3 -m tokentempo.demo throughput",
+      "steps": [
+        "按分量扫描反馈环",
+        "用可行相位证明周期下界"
+      ],
+      "module_ids": [
+        "throughput",
+        "cycles",
+        "components",
+        "period",
+        "potentials",
+        "critical",
+        "periodic",
+        "bottleneck"
+      ]
+    },
+    {
+      "id": "deadlock",
+      "name": "耗尽反馈初始令牌",
+      "entry": "witness",
+      "success": "报告形成闭环的两条通道",
+      "failure": "仅被阻塞的下游通道不能收入循环见证",
+      "verification": "python3 -m tokentempo.demo deadlock",
+      "steps": [
+        "耗尽反馈初始令牌",
+        "提取实际无令牌循环"
+      ],
+      "module_ids": [
+        "deadlock",
+        "zero_delay",
+        "adjacency",
+        "model"
+      ]
+    },
+    {
+      "id": "revisions",
+      "name": "修改通道令牌数量",
+      "entry": "compare",
+      "success": "尾部时刻改善，移除令牌会被识别为死锁",
+      "failure": "复制变更必须保留未改的其他通道",
+      "verification": "python3 -m tokentempo.demo revisions",
+      "steps": [
+        "修改通道令牌数量",
+        "对齐变更前后事件并比较周期"
+      ],
+      "module_ids": [
+        "scenario",
+        "sensitivity",
+        "aligned",
+        "throughput"
+      ]
+    },
+    {
+      "id": "buffers",
+      "name": "从产生与消耗时间重放库存",
+      "entry": "inventory",
+      "success": "同一时刻先到后取且期末库存守恒",
+      "failure": "缓冲占用与事件迟到值使用不同的单位",
+      "verification": "python3 -m tokentempo.demo buffers",
+      "steps": [
+        "从产生与消耗时间重放库存",
+        "核算期限违约"
+      ],
+      "module_ids": [
+        "buffers",
+        "conservation",
+        "deadlines",
+        "event_window"
+      ]
+    },
+    {
+      "id": "limits",
+      "name": "限制事件预算和环扫描配额",
+      "entry": "bounded_prefix",
+      "success": "前缀保持可复算且未扫描时周期保持未定",
+      "failure": "不能把有限时间线外的轮次算作已排程",
+      "verification": "python3 -m tokentempo.demo limits",
+      "steps": [
+        "限制事件预算和环扫描配额",
+        "检查已处理前缀"
+      ],
+      "module_ids": [
+        "event_budget",
+        "replay",
+        "cycles",
+        "throughput"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "Timing semantics",
+      "Replay",
+      "Period certificate",
+      "Diagnostics and scale"
+    ]
+  }
+}
