@@ -31,6 +31,10 @@
     {
       "workflow_id": "limits",
       "command": "python3 -m tokentempo.demo limits"
+    },
+    {
+      "workflow_id": "ratio",
+      "command": "python3 -m tokentempo.demo ratio"
     }
   ]
 }

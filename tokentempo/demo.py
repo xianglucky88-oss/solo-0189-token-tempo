@@ -1,7 +1,7 @@
 """Demonstrate finite replay, feedback proofs and deadline analysis offline."""
 from fractions import Fraction
 import sys
-from . import Channel, Network, Release, replay, throughput
+from . import Channel, Network, Release, replay, throughput, optimal_period
 from .aggregate import cause_counts
 from .aligned import compare
 from .bottleneck import valid_cycle
@@ -70,6 +70,13 @@ def run(name):
         partial = throughput(network, 0)
         assert not partial.exact and partial.scanned == 0
         print(partial)
+    elif name == 'ratio':
+        graph = Network(('x', 'y'), (Channel('xy', 'x', 'y', 3), Channel('yx', 'y', 'x', 2, 2)))
+        partial = optimal_period(graph, max_probes=0)
+        solved = optimal_period(graph)
+        assert solved.exact and solved.lower == Fraction(5, 2) and partial.lower <= solved.lower <= partial.upper
+        assert valid(graph, solved.lower, solved.phases) and solved.regions[0].channels == ('xy', 'yx')
+        print(solved.lower, solved.regions)
     else:
         raise ValueError(name)
 

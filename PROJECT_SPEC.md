@@ -18,6 +18,10 @@ The delay-to-token ratio of each feedback ring is a lower bound on the feasible 
 
 Replay records co-critical causes and evaluates deadline violations. Channel inventory accounts for arrivals before consumption at equal times. The event budget limits replay size, and exhaustive simple-cycle search can be expensive on dense graphs.
 
+## 求密集事件图周期与完整临界通道
+
+`optimal_period` uses integer Bellman–Ford separation to avoid simple-cycle enumeration. Each unsuccessful feasibility probe yields a concrete cycle lower bound. Once the interval is narrower than the gap between distinct admissible scaled ratios, the solver verifies the exact period with a phase certificate. The strongly connected components of tight edges recover all critical channels, including parallel arcs and tied cycles. `max_probes` bounds the search; a converged result uses one additional certificate pass.
+
 ## Module map
 
 | Module | Responsibility |
@@ -53,3 +57,6 @@ Replay records co-critical causes and evaluates deadline violations. Channel inv
 | `tokentempo/trace.py` | Trace all tied causes or select one reproducible critical chain. |
 | `tokentempo/verify.py` | Validate a replay and its causes against the independent recurrence. |
 | `tokentempo/zero_delay.py` | Order same-round dependencies with Kahn's algorithm. |
+| `tokentempo/ratio_oracle.py` | Bellman–Ford feasibility and a concrete positive-feedback witness. |
+| `tokentempo/critical_region.py` | Identify all channels in period-attaining cycles from tight phase edges. |
+| `tokentempo/ratio_period.py` | Certify maximum cycle ratio without enumerating feedback cycles. |

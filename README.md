@@ -35,5 +35,6 @@ print(throughput(network).period_floor)
 | `python3 -m tokentempo.demo revisions` | 尾部时刻改善，移除令牌会被识别为死锁 |
 | `python3 -m tokentempo.demo buffers` | 同一时刻先到后取且期末库存守恒 |
 | `python3 -m tokentempo.demo limits` | 前缀保持可复算且未扫描时周期保持未定 |
+| `python3 -m tokentempo.demo ratio` | 精确有理周期有可复算的相位证书，临界区域覆盖全部同周期反馈通道 |
 
 See [PROJECT_SPEC.md](PROJECT_SPEC.md) for input contracts and limits.

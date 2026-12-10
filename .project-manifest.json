@@ -83,6 +83,15 @@
       ]
     },
     {
+      "id": "critical_region",
+      "path": "tokentempo/critical_region.py",
+      "responsibility": "Identify all channels in period-attaining cycles from tight phase edges.",
+      "entries": [
+        "CriticalRegion",
+        "critical_regions"
+      ]
+    },
+    {
       "id": "cycles",
       "path": "tokentempo/cycles.py",
       "responsibility": "Enumerate concrete feedback cycles with a strict edge-expansion budget.",
@@ -190,6 +199,24 @@
       "responsibility": "Translate channel tokens into upstream round references.",
       "entries": [
         "lower_bounds"
+      ]
+    },
+    {
+      "id": "ratio_oracle",
+      "path": "tokentempo/ratio_oracle.py",
+      "responsibility": "Bellman–Ford feasibility and a concrete positive-feedback witness.",
+      "entries": [
+        "RatioGraph",
+        "cycle_from"
+      ]
+    },
+    {
+      "id": "ratio_period",
+      "path": "tokentempo/ratio_period.py",
+      "responsibility": "Certify maximum cycle ratio without enumerating feedback cycles.",
+      "entries": [
+        "PeriodBounds",
+        "optimal_period"
       ]
     },
     {
@@ -373,6 +400,27 @@
         "cycles",
         "throughput"
       ]
+    },
+    {
+      "id": "ratio",
+      "name": "求密集事件图周期与完整临界通道",
+      "entry": "optimal_period",
+      "success": "精确有理周期有可复算的相位证书，临界区域覆盖全部同周期反馈通道",
+      "failure": "搜索未收敛时保留合法上下界，零令牌闭环单独报死锁",
+      "steps": [
+        "用整数化差分约束判定周期并从增强路径提取反馈见证",
+        "以有理分离界锁定周期并从紧边强连通结构提取临界区域"
+      ],
+      "verification": "python3 -m tokentempo.demo ratio",
+      "module_ids": [
+        "ratio_oracle",
+        "critical_region",
+        "ratio_period",
+        "period",
+        "components",
+        "deadlock",
+        "potentials"
+      ]
     }
   ],
   "complexity": {
@@ -380,7 +428,8 @@
       "Timing semantics",
       "Replay",
       "Period certificate",
-      "Diagnostics and scale"
+      "Diagnostics and scale",
+      "求密集事件图周期与完整临界通道"
     ]
   }
 }
