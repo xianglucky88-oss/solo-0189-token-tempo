@@ -72,3 +72,46 @@ python3 -m tokentempo.journal_demo fan-in verify < /tmp/tempo.xml
 Applications can use `journal_export.write_journal` and
 `journal_check.inspect_journal` with a binary file-like object and an
 existing network and release plan.
+
+## Shared staging capacity for score batches
+
+The score-batch workflow solves a second inventory question that per-channel
+token replay cannot answer: several outputs share one staging byte pool.
+Every partial score carries a stable id, designated output, exact arrival
+time, signed integer value and byte footprint; each output declares its
+accumulation order, finite executable slots, round deadline and inclusive
+saturation bounds.
+
+```sh
+python3 -m tokentempo.score_cli demo --out artifacts/score_batch
+python3 -m tokentempo.score_cli run manifest.json --out score_output --shards 3
+python3 -m tokentempo.score_cli solve manifest.json --out solution.json
+python3 -m tokentempo.score_cli execute manifest.json --plan solution.json --out record.json
+python3 -m tokentempo.score_cli audit manifest.json record.json --plan solution.json
+python3 -m tokentempo.score_cli shard-check manifest.json --shards 3
+python3 -m tokentempo.score_cli legacy-check
+```
+
+The solver assigns each output's ordered items to componentwise-earliest
+legal slots. That schedule pointwise minimizes every item's staged interval,
+so its arrival-first occupancy peak is the exact minimum shared capacity;
+the peak witness certifies that no smaller capacity admits any legal
+arrangement. Infeasible lists exit with code 2 and Chinese reasons. The
+executor accumulates per output in the prescribed order with immediate
+device saturation and delivers one score per original sample id. The
+independent auditor (`tokentempo.score_audit`) recomputes every same-instant
+peak (including cross-period retention) and every saturated intermediate
+score from the actual record, and explicitly fails on missing items,
+duplicate consumption, underreported peaks or false saturation values
+(exit code 3). Sharded output partitions merge to exactly the centralized
+capacity and per-sample scores. The original scoreless replay audit
+(`tokentempo.replay_audit.check`) is unchanged and still runs via
+`legacy-check`.
+
+See [examples/score_batch/README.md](examples/score_batch/README.md) for the
+manifest schema, the hand-verified demo answer (C\* = 55 bytes at t = 5)
+and the full failure-code table. Tests:
+
+```sh
+python3 -m unittest discover -s tests -v
+```

@@ -1,0 +1,97 @@
+{
+  "shards_2": {
+    "consistent": true,
+    "shard_count": 2,
+    "groups": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "centralized_capacity": 55,
+    "sharded_capacity": 55,
+    "centralized_scores": {
+      "A-01": 8,
+      "A-02": 10,
+      "A-03": -10,
+      "A-04": -5,
+      "B-01": 10,
+      "B-02": 25,
+      "B-03": 20,
+      "B-04": 25,
+      "C-02": 4,
+      "C-01": 7,
+      "C-03": 6
+    },
+    "sharded_scores": {
+      "A-01": 8,
+      "A-02": 10,
+      "A-03": -10,
+      "A-04": -5,
+      "B-01": 10,
+      "B-02": 25,
+      "B-03": 20,
+      "B-04": 25,
+      "C-02": 4,
+      "C-01": 7,
+      "C-03": 6
+    },
+    "differences": [],
+    "shard_feasible": [
+      true,
+      true
+    ]
+  },
+  "shards_3": {
+    "consistent": true,
+    "shard_count": 3,
+    "groups": [
+      [
+        "A"
+      ],
+      [
+        "B"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "centralized_capacity": 55,
+    "sharded_capacity": 55,
+    "centralized_scores": {
+      "A-01": 8,
+      "A-02": 10,
+      "A-03": -10,
+      "A-04": -5,
+      "B-01": 10,
+      "B-02": 25,
+      "B-03": 20,
+      "B-04": 25,
+      "C-02": 4,
+      "C-01": 7,
+      "C-03": 6
+    },
+    "sharded_scores": {
+      "A-01": 8,
+      "A-02": 10,
+      "A-03": -10,
+      "A-04": -5,
+      "B-01": 10,
+      "B-02": 25,
+      "B-03": 20,
+      "B-04": 25,
+      "C-02": 4,
+      "C-01": 7,
+      "C-03": 6
+    },
+    "differences": [],
+    "shard_feasible": [
+      true,
+      true,
+      true
+    ]
+  }
+}

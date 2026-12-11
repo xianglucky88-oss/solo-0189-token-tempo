@@ -1,0 +1,456 @@
+{
+  "schema": "tokentempo.score_batch/1",
+  "kind": "score_batch_solution",
+  "feasible": true,
+  "name": "demo-shared-score-batch",
+  "minimum_capacity": 55,
+  "capacity": 55,
+  "peak_time": 5,
+  "reasons": [],
+  "plan": {
+    "assignments": [
+      {
+        "id": "A-01",
+        "output": "A",
+        "seq": 0,
+        "slot": 2,
+        "slot_index": 0
+      },
+      {
+        "id": "A-02",
+        "output": "A",
+        "seq": 1,
+        "slot": 4,
+        "slot_index": 1
+      },
+      {
+        "id": "A-03",
+        "output": "A",
+        "seq": 2,
+        "slot": 8,
+        "slot_index": 3
+      },
+      {
+        "id": "A-04",
+        "output": "A",
+        "seq": 3,
+        "slot": 10,
+        "slot_index": 4
+      },
+      {
+        "id": "B-01",
+        "output": "B",
+        "seq": 0,
+        "slot": 0,
+        "slot_index": 0
+      },
+      {
+        "id": "B-02",
+        "output": "B",
+        "seq": 1,
+        "slot": 6,
+        "slot_index": 1
+      },
+      {
+        "id": "B-03",
+        "output": "B",
+        "seq": 2,
+        "slot": 12,
+        "slot_index": 2
+      },
+      {
+        "id": "B-04",
+        "output": "B",
+        "seq": 3,
+        "slot": 14,
+        "slot_index": 3
+      },
+      {
+        "id": "C-02",
+        "output": "C",
+        "seq": 0,
+        "slot": 2,
+        "slot_index": 1
+      },
+      {
+        "id": "C-01",
+        "output": "C",
+        "seq": 1,
+        "slot": 4,
+        "slot_index": 2
+      },
+      {
+        "id": "C-03",
+        "output": "C",
+        "seq": 2,
+        "slot": 8,
+        "slot_index": 3
+      }
+    ],
+    "moments": [
+      {
+        "time": 0,
+        "arrived": [
+          "B-01"
+        ],
+        "arrived_bytes": 10,
+        "peak_after_arrival": 10,
+        "consumed": [
+          "B-01"
+        ],
+        "consumed_bytes": 10,
+        "level_after": 0
+      },
+      {
+        "time": 1,
+        "arrived": [
+          "A-01",
+          "B-03",
+          "C-01"
+        ],
+        "arrived_bytes": 41,
+        "peak_after_arrival": 41,
+        "consumed": [],
+        "consumed_bytes": 0,
+        "level_after": 41
+      },
+      {
+        "time": 2,
+        "arrived": [
+          "C-02"
+        ],
+        "arrived_bytes": 13,
+        "peak_after_arrival": 54,
+        "consumed": [
+          "A-01",
+          "C-02"
+        ],
+        "consumed_bytes": 17,
+        "level_after": 37
+      },
+      {
+        "time": 3,
+        "arrived": [
+          "A-02"
+        ],
+        "arrived_bytes": 6,
+        "peak_after_arrival": 43,
+        "consumed": [],
+        "consumed_bytes": 0,
+        "level_after": 43
+      },
+      {
+        "time": 4,
+        "arrived": [],
+        "arrived_bytes": 0,
+        "peak_after_arrival": 43,
+        "consumed": [
+          "A-02",
+          "C-01"
+        ],
+        "consumed_bytes": 13,
+        "level_after": 30
+      },
+      {
+        "time": 5,
+        "arrived": [
+          "B-02",
+          "B-04"
+        ],
+        "arrived_bytes": 25,
+        "peak_after_arrival": 55,
+        "consumed": [],
+        "consumed_bytes": 0,
+        "level_after": 55
+      },
+      {
+        "time": 6,
+        "arrived": [],
+        "arrived_bytes": 0,
+        "peak_after_arrival": 55,
+        "consumed": [
+          "B-02"
+        ],
+        "consumed_bytes": 20,
+        "level_after": 35
+      },
+      {
+        "time": 7,
+        "arrived": [
+          "A-03"
+        ],
+        "arrived_bytes": 2,
+        "peak_after_arrival": 37,
+        "consumed": [],
+        "consumed_bytes": 0,
+        "level_after": 37
+      },
+      {
+        "time": 8,
+        "arrived": [
+          "C-03"
+        ],
+        "arrived_bytes": 3,
+        "peak_after_arrival": 40,
+        "consumed": [
+          "A-03",
+          "C-03"
+        ],
+        "consumed_bytes": 5,
+        "level_after": 35
+      },
+      {
+        "time": 9,
+        "arrived": [
+          "A-04"
+        ],
+        "arrived_bytes": 8,
+        "peak_after_arrival": 43,
+        "consumed": [],
+        "consumed_bytes": 0,
+        "level_after": 43
+      },
+      {
+        "time": 10,
+        "arrived": [],
+        "arrived_bytes": 0,
+        "peak_after_arrival": 43,
+        "consumed": [
+          "A-04"
+        ],
+        "consumed_bytes": 8,
+        "level_after": 35
+      },
+      {
+        "time": 12,
+        "arrived": [],
+        "arrived_bytes": 0,
+        "peak_after_arrival": 35,
+        "consumed": [
+          "B-03"
+        ],
+        "consumed_bytes": 30,
+        "level_after": 5
+      },
+      {
+        "time": 14,
+        "arrived": [],
+        "arrived_bytes": 0,
+        "peak_after_arrival": 5,
+        "consumed": [
+          "B-04"
+        ],
+        "consumed_bytes": 5,
+        "level_after": 0
+      }
+    ],
+    "certificate": {
+      "method": "componentwise-earliest-slot-dominance",
+      "rule": "each ordered item receives the earliest legal slot; induction makes every greedy slot no later than the corresponding slot of any legal plan",
+      "minimum_capacity": 55,
+      "peak_time": 5,
+      "witness_item_ids": [
+        "B-02",
+        "B-03",
+        "B-04"
+      ],
+      "witness_bytes": 55,
+      "witness_proof": "at the peak timestamp every witness item has arrived and its earliest processing slot is not earlier than the peak, so every legal arrangement still holds these bytes in the arrival-first peak",
+      "earliest_slots": {
+        "A": {
+          "A-01": 2,
+          "A-02": 4,
+          "A-03": 8,
+          "A-04": 10
+        },
+        "B": {
+          "B-01": 0,
+          "B-02": 6,
+          "B-03": 12,
+          "B-04": 14
+        },
+        "C": {
+          "C-01": 4,
+          "C-02": 2,
+          "C-03": 8
+        }
+      },
+      "arrival_first_semantics": true,
+      "cross_period_retention": true
+    }
+  },
+  "scores": [
+    {
+      "id": "A-01",
+      "output": "A",
+      "seq": 0,
+      "arrival": 1,
+      "value": 8,
+      "bytes": 4,
+      "slot": 2,
+      "acc_before": 0,
+      "raw_sum": 8,
+      "score": 8,
+      "saturated": false,
+      "clamp": null
+    },
+    {
+      "id": "A-02",
+      "output": "A",
+      "seq": 1,
+      "arrival": 3,
+      "value": 9,
+      "bytes": 6,
+      "slot": 4,
+      "acc_before": 8,
+      "raw_sum": 17,
+      "score": 10,
+      "saturated": true,
+      "clamp": "upper"
+    },
+    {
+      "id": "A-03",
+      "output": "A",
+      "seq": 2,
+      "arrival": 7,
+      "value": -30,
+      "bytes": 2,
+      "slot": 8,
+      "acc_before": 10,
+      "raw_sum": -20,
+      "score": -10,
+      "saturated": true,
+      "clamp": "lower"
+    },
+    {
+      "id": "A-04",
+      "output": "A",
+      "seq": 3,
+      "arrival": 9,
+      "value": 5,
+      "bytes": 8,
+      "slot": 10,
+      "acc_before": -10,
+      "raw_sum": -5,
+      "score": -5,
+      "saturated": false,
+      "clamp": null
+    },
+    {
+      "id": "B-01",
+      "output": "B",
+      "seq": 0,
+      "arrival": 0,
+      "value": 10,
+      "bytes": 10,
+      "slot": 0,
+      "acc_before": 0,
+      "raw_sum": 10,
+      "score": 10,
+      "saturated": false,
+      "clamp": null
+    },
+    {
+      "id": "B-02",
+      "output": "B",
+      "seq": 1,
+      "arrival": 5,
+      "value": 20,
+      "bytes": 20,
+      "slot": 6,
+      "acc_before": 10,
+      "raw_sum": 30,
+      "score": 25,
+      "saturated": true,
+      "clamp": "upper"
+    },
+    {
+      "id": "B-03",
+      "output": "B",
+      "seq": 2,
+      "arrival": 1,
+      "value": -5,
+      "bytes": 30,
+      "slot": 12,
+      "acc_before": 25,
+      "raw_sum": 20,
+      "score": 20,
+      "saturated": false,
+      "clamp": null
+    },
+    {
+      "id": "B-04",
+      "output": "B",
+      "seq": 3,
+      "arrival": 5,
+      "value": 7,
+      "bytes": 5,
+      "slot": 14,
+      "acc_before": 20,
+      "raw_sum": 27,
+      "score": 25,
+      "saturated": true,
+      "clamp": "upper"
+    },
+    {
+      "id": "C-02",
+      "output": "C",
+      "seq": 0,
+      "arrival": 2,
+      "value": 4,
+      "bytes": 13,
+      "slot": 2,
+      "acc_before": 0,
+      "raw_sum": 4,
+      "score": 4,
+      "saturated": false,
+      "clamp": null
+    },
+    {
+      "id": "C-01",
+      "output": "C",
+      "seq": 1,
+      "arrival": 1,
+      "value": 3,
+      "bytes": 7,
+      "slot": 4,
+      "acc_before": 4,
+      "raw_sum": 7,
+      "score": 7,
+      "saturated": false,
+      "clamp": null
+    },
+    {
+      "id": "C-03",
+      "output": "C",
+      "seq": 2,
+      "arrival": 8,
+      "value": -1,
+      "bytes": 3,
+      "slot": 8,
+      "acc_before": 7,
+      "raw_sum": 6,
+      "score": 6,
+      "saturated": false,
+      "clamp": null
+    }
+  ],
+  "score_by_id": {
+    "A-01": 8,
+    "A-02": 10,
+    "A-03": -10,
+    "A-04": -5,
+    "B-01": 10,
+    "B-02": 25,
+    "B-03": 20,
+    "B-04": 25,
+    "C-02": 4,
+    "C-01": 7,
+    "C-03": 6
+  },
+  "final_accumulators": {
+    "A": -5,
+    "B": 25,
+    "C": 6
+  }
+}

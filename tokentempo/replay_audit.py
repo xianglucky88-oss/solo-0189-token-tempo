@@ -27,3 +27,17 @@ def check(network, history, releases, inventories):
                 raise ValueError(f'negative inventory in independent check for {edge.key}')
         if inventories[edge.key] != {'peak': peak, 'remaining': level, 'timeline': tuple(timeline)}:
             raise ValueError(f'inventory does not reconcile on {edge.key}')
+
+
+def check_score_batch(batch, record, plan=None, *, check_minimality=True):
+    """Offline replay check for score batches, reusing the independent audit flow.
+
+    The legacy :func:`check` above stays the rule for scoreless token replay;
+    this entry point extends the same duty-officer reconciliation discipline to
+    shared staging bytes and saturated per-sample scores.  It returns an
+    :class:`~tokentempo.score_audit.AuditReport` instead of raising on record
+    discrepancies, so callers can report every failure code.
+    """
+    from .score_audit import audit_record
+    return audit_record(batch, record, plan, check_minimality=check_minimality)
+

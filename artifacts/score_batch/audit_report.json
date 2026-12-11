@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "verdict": "核对通过",
+  "failures": [],
+  "checks": {
+    "items": 11,
+    "outputs": 3,
+    "entries_observed": 11,
+    "moments_reported": 13,
+    "scores_checked": 11,
+    "arrangement_source": "provided_plan",
+    "final_A": -5,
+    "final_B": 25,
+    "final_C": 6,
+    "independent_minimum_capacity": 55
+  },
+  "recomputed_capacity": 55,
+  "reported_capacity": 55,
+  "minimum_capacity": 55,
+  "recomputed_scores": {
+    "A-01": 8,
+    "A-02": 10,
+    "A-03": -10,
+    "A-04": -5,
+    "B-01": 10,
+    "B-02": 25,
+    "B-03": 20,
+    "B-04": 25,
+    "C-02": 4,
+    "C-01": 7,
+    "C-03": 6
+  },
+  "recomputed_peaks": {
+    "0": 10,
+    "1": 41,
+    "2": 54,
+    "3": 43,
+    "4": 43,
+    "5": 55,
+    "6": 55,
+    "7": 37,
+    "8": 40,
+    "9": 43,
+    "10": 43,
+    "12": 35,
+    "14": 5
+  }
+}

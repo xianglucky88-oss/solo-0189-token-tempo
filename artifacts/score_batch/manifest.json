@@ -1,0 +1,148 @@
+{
+  "schema": "tokentempo.score_batch/1",
+  "name": "demo-shared-score-batch",
+  "cycle": 4,
+  "outputs": [
+    {
+      "name": "A",
+      "slots": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "order": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04"
+      ],
+      "deadline": 12,
+      "bounds": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "B",
+      "slots": [
+        0,
+        6,
+        12,
+        14
+      ],
+      "order": [
+        "B-01",
+        "B-02",
+        "B-03",
+        "B-04"
+      ],
+      "deadline": 14,
+      "bounds": [
+        0,
+        25
+      ]
+    },
+    {
+      "name": "C",
+      "slots": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "order": [
+        "C-02",
+        "C-01",
+        "C-03"
+      ],
+      "deadline": 16,
+      "bounds": [
+        -50,
+        50
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "A-01",
+      "output": "A",
+      "arrival": 1,
+      "value": 8,
+      "bytes": 4
+    },
+    {
+      "id": "A-02",
+      "output": "A",
+      "arrival": 3,
+      "value": 9,
+      "bytes": 6
+    },
+    {
+      "id": "A-03",
+      "output": "A",
+      "arrival": 7,
+      "value": -30,
+      "bytes": 2
+    },
+    {
+      "id": "A-04",
+      "output": "A",
+      "arrival": 9,
+      "value": 5,
+      "bytes": 8
+    },
+    {
+      "id": "B-01",
+      "output": "B",
+      "arrival": 0,
+      "value": 10,
+      "bytes": 10
+    },
+    {
+      "id": "B-02",
+      "output": "B",
+      "arrival": 5,
+      "value": 20,
+      "bytes": 20
+    },
+    {
+      "id": "B-03",
+      "output": "B",
+      "arrival": 1,
+      "value": -5,
+      "bytes": 30
+    },
+    {
+      "id": "B-04",
+      "output": "B",
+      "arrival": 5,
+      "value": 7,
+      "bytes": 5
+    },
+    {
+      "id": "C-01",
+      "output": "C",
+      "arrival": 1,
+      "value": 3,
+      "bytes": 7
+    },
+    {
+      "id": "C-02",
+      "output": "C",
+      "arrival": 2,
+      "value": 4,
+      "bytes": 13
+    },
+    {
+      "id": "C-03",
+      "output": "C",
+      "arrival": 8,
+      "value": -1,
+      "bytes": 3
+    }
+  ]
+}

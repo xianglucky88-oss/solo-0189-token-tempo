@@ -82,8 +82,13 @@ includes arrivals before any simultaneous consumption.
 | `tokentempo/critical_region.py` | Identify all channels in period-attaining cycles from tight phase edges. |
 | `tokentempo/ratio_period.py` | Certify maximum cycle ratio without enumerating feedback cycles. |
 | `tokentempo/benchmark_cases.py` | Provide reproducible sparse and dense rational replay workloads. |
-| `tokentempo/replay_audit.py` | Check complete history and inventory against an independent recurrence and token counts. |
+| `tokentempo/replay_audit.py` | Check complete history and inventory against an independent recurrence and token counts; `check_score_batch` bridges to score-record audit. |
 | `tokentempo/benchmark.py` | Measure complete replay and inventory on reproducible workloads with output checks. |
+| `tokentempo/score_batch.py` | 部分分数批次：到达记录/输出顺序/有限时槽/期限模型，分量最早槽位贪心求最小共享暂存容量与见证证书，到达先占后取的逐时刻占用，逐项立即饱和的分站累计与逐样本交付分数，重分片合并与集中核算一致性。 |
+| `tokentempo/score_audit.py` | 独立核对实际执行记录：安排合法性、漏项/重复取用/未知身份、按实际时刻重算每次同刻峰值（含跨周期保留）、逐项饱和中间值与交付分数、独立最小容量复核、签名与结构化失败码。 |
+| `tokentempo/score_replay.py` | 分数回放工作流的兼容门面，统一再导出求解、执行与核对 API。 |
+| `tokentempo/score_cli.py` | `demo/run/solve/execute/audit/shard-check/legacy-check` 命令行；退出码 0/1/2 不可行/3 核对失败/4 分片不一致。 |
+| `tests/test_score_batch.py` | 33 项测试：手工算例、120 组随机批次对枚举全安排暴力预言机、六类篡改检出、分片一致性、CLI 退出码与原回放回归。 |
 
 ## Offline XML replay journal
 
@@ -101,3 +106,59 @@ causes using the standard replay verifier. The verified window records
 follow document order. The offline workflow publishes only after the
 entire journal has passed. Syntax failures and contradictions in a
 well-formed journal have separate exit codes.
+
+## 部分分数批次的最小共享暂存容量与离线核对
+
+批次清单按固定节拍到达。每项部分分数具有稳定身份、指定输出、精确到达
+时刻（内部用 `Fraction` 精确坐标）、有符号整数值和非负占用字节数。每个
+输出列出必须遵循的累加顺序（其全部项身份的排列；缺省为到达记录在该输出
+上的子序列）、设备可执行的有限时间槽、本轮期限以及累加器的饱和界限
+（`[lower, upper]`、对称 `limit` 或不限幅）。所有输出共用一个字节暂存池。
+
+### 时序与容量语义
+
+- 每个时间槽对同一输出至多处理一项；同一输出沿累加顺序分配的槽位严格
+  递增，且槽位时刻不得早于该项到达、不得晚于输出期限。
+- 同一时刻的事件按“先占空间再取用”结算：该时刻所有到达字节先计入占用
+  峰值，随后才扣除该时刻槽位取用的项；因此在到达时刻即被取用的项仍计入
+  该时刻峰值。
+- 占用按项的闭区间 `[arrival, processed_slot]` 累计，暂存项可跨越任意
+  周期边界保留；峰值取所有事件时刻到达后、取用前的占用最大值。
+
+### 最小容量的精确求法与不可行判定
+
+对每个输出沿规定顺序做分量最早贪心：第 `j` 项选择满足
+`slot >= arrival_j`、`slot > previous_slot`、`slot <= deadline` 的最小
+可用槽。归纳可知，对任何合法安排，贪心第 `j` 项槽位都不晚于该安排第
+`j` 项槽位；于是贪心计划中每项的暂存区间都包含于任一其他合法计划的对应
+区间，贪心扫描在每个时刻的共享占用都不大于任何合法安排，其峰值即全局
+最小容量 `C*`。峰值时刻的见证项集合（闭区间覆盖该时刻的全部项）在任何
+合法安排下都必须在该“到达先占”时刻占用相同字节，构成 `C*` 的下界证书：
+任何更小容量都不存在满足全部到达、顺序、时槽与期限的安排。贪心在某项
+无合法槽位或最早槽位超过期限时即判定整批不可行，并给出输出、项身份与
+原因；CLI 以退出码 2 和中文“不可行”明确报告。
+
+### 执行、饱和与分片一致
+
+按所选安排实际分站累计：每输出从 0 开始，沿规定顺序逐项
+`raw = acc + value`，随即按设备界限饱和
+`acc = clamp(raw, lower, upper)`，并以原样本身份交付该项加完饱和后的
+分数；记录同时保留 `acc_before/raw_sum/score/saturated/clamp` 与逐时刻
+占用表和确定性签名。按输出整体划分分片时，各分片的调度与分数只依赖本
+输出数据，合并后的共享峰值时间线与集中核算逐时刻、逐槽位、逐分数完全
+一致；`reconcile` 与 `shard-check` 输出全部差异。
+
+### 独立核对
+
+`score_audit.audit_record` 独立取得清单、设备与所选安排（可接受
+`Batch`/字典/JSON 文件、`BatchSolution`/Plan/安排映射/执行记录对象），
+用独立的事件重扫与顺序饱和链核对实际记录：覆盖漏项、重复取用、未知
+身份、实际时刻与安排偏离；按记录实际取用时刻重算每次峰值并与记录自报
+时刻表逐点比对，专门检出同刻峰值低报；逐项重算中间加和、饱和方向与
+交付分数；另用独立贪心给出最小容量复核最优性。任何不符都返回带稳定
+代码（`RECORD_MISSING_ITEM`、`RECORD_DUPLICATE_ITEM`、
+`PEAK_UNDERREPORTED`、`SATURATION_MISMATCH` 等）与中文说明的
+`AuditReport(ok=False)`，CLI 以退出码 3 报告“核对失败”。无分数的普通
+令牌回放仍由 `replay_audit.check` 按原递推与库存规则核对，
+`score_cli legacy-check` 与既有 `demo`/`benchmark`/`journal` 工作流均
+保持通过。

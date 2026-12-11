@@ -1,0 +1,723 @@
+[
+  {
+    "case": "漏项删除 A-03",
+    "expected_code": "RECORD_MISSING_ITEM",
+    "report": {
+      "ok": false,
+      "verdict": "核对失败",
+      "failures": [
+        {
+          "code": "RECORD_MISSING_ITEM",
+          "message": "实际记录漏项：样本 'A-03'（输出 A，到达 7）没有任何取用记录",
+          "details": {
+            "id": "A-03",
+            "output": "A"
+          }
+        },
+        {
+          "code": "MOMENT_MISMATCH",
+          "message": "时刻 8 的期末占用记录为 35，独立重算为 37",
+          "details": {
+            "time": 8,
+            "field": "level_after",
+            "reported": 35,
+            "recomputed": 37
+          }
+        },
+        {
+          "code": "MOMENT_MISMATCH",
+          "message": "时刻 8 的同刻取用字节记录为 5，独立重算为 3",
+          "details": {
+            "time": 8,
+            "field": "consumed_bytes",
+            "reported": 5,
+            "recomputed": 3
+          }
+        },
+        {
+          "code": "PEAK_UNDERREPORTED",
+          "message": "同刻峰值低报：时刻 9 记录峰值 43 字节，按“同刻到达先占空间再取用”独立重算应为 45 字节（同刻到达 8 字节，到达项 ['A-04']，同刻取用项 []）",
+          "details": {
+            "time": 9,
+            "reported_peak": 43,
+            "recomputed_peak": 45,
+            "arrived": [
+              "A-04"
+            ],
+            "consumed": []
+          }
+        },
+        {
+          "code": "MOMENT_MISMATCH",
+          "message": "时刻 9 的期末占用记录为 43，独立重算为 45",
+          "details": {
+            "time": 9,
+            "field": "level_after",
+            "reported": 43,
+            "recomputed": 45
+          }
+        },
+        {
+          "code": "PEAK_UNDERREPORTED",
+          "message": "同刻峰值低报：时刻 10 记录峰值 43 字节，按“同刻到达先占空间再取用”独立重算应为 45 字节（同刻到达 0 字节，到达项 []，同刻取用项 ['A-04']）",
+          "details": {
+            "time": 10,
+            "reported_peak": 43,
+            "recomputed_peak": 45,
+            "arrived": [],
+            "consumed": [
+              "A-04"
+            ]
+          }
+        },
+        {
+          "code": "MOMENT_MISMATCH",
+          "message": "时刻 10 的期末占用记录为 35，独立重算为 37",
+          "details": {
+            "time": 10,
+            "field": "level_after",
+            "reported": 35,
+            "recomputed": 37
+          }
+        },
+        {
+          "code": "PEAK_UNDERREPORTED",
+          "message": "同刻峰值低报：时刻 12 记录峰值 35 字节，按“同刻到达先占空间再取用”独立重算应为 37 字节（同刻到达 0 字节，到达项 []，同刻取用项 ['B-03']）",
+          "details": {
+            "time": 12,
+            "reported_peak": 35,
+            "recomputed_peak": 37,
+            "arrived": [],
+            "consumed": [
+              "B-03"
+            ]
+          }
+        },
+        {
+          "code": "MOMENT_MISMATCH",
+          "message": "时刻 12 的期末占用记录为 5，独立重算为 7",
+          "details": {
+            "time": 12,
+            "field": "level_after",
+            "reported": 5,
+            "recomputed": 7
+          }
+        },
+        {
+          "code": "PEAK_UNDERREPORTED",
+          "message": "同刻峰值低报：时刻 14 记录峰值 5 字节，按“同刻到达先占空间再取用”独立重算应为 7 字节（同刻到达 0 字节，到达项 []，同刻取用项 ['B-04']）",
+          "details": {
+            "time": 14,
+            "reported_peak": 5,
+            "recomputed_peak": 7,
+            "arrived": [],
+            "consumed": [
+              "B-04"
+            ]
+          }
+        },
+        {
+          "code": "MOMENT_MISMATCH",
+          "message": "时刻 14 的期末占用记录为 0，独立重算为 2",
+          "details": {
+            "time": 14,
+            "field": "level_after",
+            "reported": 0,
+            "recomputed": 2
+          }
+        },
+        {
+          "code": "SIGNATURE_MISMATCH",
+          "message": "执行记录签名与内容重算结果不一致（记录可能被改动）",
+          "details": {}
+        }
+      ],
+      "checks": {
+        "items": 11,
+        "outputs": 3,
+        "entries_observed": 10,
+        "moments_reported": 13,
+        "scores_checked": 10,
+        "arrangement_source": "provided_plan",
+        "final_A": -5,
+        "final_B": 25,
+        "final_C": 6,
+        "independent_minimum_capacity": 55
+      },
+      "recomputed_capacity": 55,
+      "reported_capacity": 55,
+      "minimum_capacity": 55,
+      "recomputed_scores": {
+        "A-01": 8,
+        "A-02": 10,
+        "A-03": -10,
+        "A-04": -5,
+        "B-01": 10,
+        "B-02": 25,
+        "B-03": 20,
+        "B-04": 25,
+        "C-02": 4,
+        "C-01": 7,
+        "C-03": 6
+      },
+      "recomputed_peaks": {
+        "0": 10,
+        "1": 41,
+        "2": 54,
+        "3": 43,
+        "4": 43,
+        "5": 55,
+        "6": 55,
+        "7": 37,
+        "8": 40,
+        "9": 45,
+        "10": 45,
+        "12": 37,
+        "14": 7
+      }
+    }
+  },
+  {
+    "case": "重复取用 B-02",
+    "expected_code": "RECORD_DUPLICATE_ITEM",
+    "report": {
+      "ok": false,
+      "verdict": "核对失败",
+      "failures": [
+        {
+          "code": "RECORD_DUPLICATE_ITEM",
+          "message": "实际记录重复取用：样本 'B-02' 出现 2 条取用记录，每项至多取用一次",
+          "details": {
+            "id": "B-02",
+            "occurrences": 2,
+            "times": [
+              6,
+              6
+            ]
+          }
+        },
+        {
+          "code": "MOMENT_MISMATCH",
+          "message": "时刻 6 的期末占用记录为 35，独立重算为 15",
+          "details": {
+            "time": 6,
+            "field": "level_after",
+            "reported": 35,
+            "recomputed": 15
+          }
+        },
+        {
+          "code": "MOMENT_MISMATCH",
+          "message": "时刻 6 的同刻取用字节记录为 20，独立重算为 40",
+          "details": {
+            "time": 6,
+            "field": "consumed_bytes",
+            "reported": 20,
+            "recomputed": 40
+          }
+        },
+        {
+          "code": "PEAK_OVERREPORTED",
+          "message": "占用峰值虚报：时刻 7 记录峰值 37 字节，独立重算应为 17 字节",
+          "details": {
+            "time": 7,
+            "reported_peak": 37,
+            "recomputed_peak": 17,
+            "arrived": [
+              "A-03"
+            ],
+            "consumed": []
+          }
+        },
+        {
+          "code": "MOMENT_MISMATCH",
+          "message": "时刻 7 的期末占用记录为 37，独立重算为 17",
+          "details": {
+            "time": 7,
+            "field": "level_after",
+            "reported": 37,
+            "recomputed": 17
+          }
+        },
+        {
+          "code": "PEAK_OVERREPORTED",
+          "message": "占用峰值虚报：时刻 8 记录峰值 40 字节，独立重算应为 20 字节",
+          "details": {
+            "time": 8,
+            "reported_peak": 40,
+            "recomputed_peak": 20,
+            "arrived": [
+              "C-03"
+            ],
+            "consumed": [
+              "A-03",
+              "C-03"
+            ]
+          }
+        },
+        {
+          "code": "MOMENT_MISMATCH",
+          "message": "时刻 8 的期末占用记录为 35，独立重算为 15",
+          "details": {
+            "time": 8,
+            "field": "level_after",
+            "reported": 35,
+            "recomputed": 15
+          }
+        },
+        {
+          "code": "PEAK_OVERREPORTED",
+          "message": "占用峰值虚报：时刻 9 记录峰值 43 字节，独立重算应为 23 字节",
+          "details": {
+            "time": 9,
+            "reported_peak": 43,
+            "recomputed_peak": 23,
+            "arrived": [
+              "A-04"
+            ],
+            "consumed": []
+          }
+        },
+        {
+          "code": "MOMENT_MISMATCH",
+          "message": "时刻 9 的期末占用记录为 43，独立重算为 23",
+          "details": {
+            "time": 9,
+            "field": "level_after",
+            "reported": 43,
+            "recomputed": 23
+          }
+        },
+        {
+          "code": "PEAK_OVERREPORTED",
+          "message": "占用峰值虚报：时刻 10 记录峰值 43 字节，独立重算应为 23 字节",
+          "details": {
+            "time": 10,
+            "reported_peak": 43,
+            "recomputed_peak": 23,
+            "arrived": [],
+            "consumed": [
+              "A-04"
+            ]
+          }
+        },
+        {
+          "code": "MOMENT_MISMATCH",
+          "message": "时刻 10 的期末占用记录为 35，独立重算为 15",
+          "details": {
+            "time": 10,
+            "field": "level_after",
+            "reported": 35,
+            "recomputed": 15
+          }
+        },
+        {
+          "code": "PEAK_OVERREPORTED",
+          "message": "占用峰值虚报：时刻 12 记录峰值 35 字节，独立重算应为 15 字节",
+          "details": {
+            "time": 12,
+            "reported_peak": 35,
+            "recomputed_peak": 15,
+            "arrived": [],
+            "consumed": [
+              "B-03"
+            ]
+          }
+        },
+        {
+          "code": "MOMENT_MISMATCH",
+          "message": "时刻 12 的期末占用记录为 5，独立重算为 -15",
+          "details": {
+            "time": 12,
+            "field": "level_after",
+            "reported": 5,
+            "recomputed": -15
+          }
+        },
+        {
+          "code": "PEAK_OVERREPORTED",
+          "message": "占用峰值虚报：时刻 14 记录峰值 5 字节，独立重算应为 -15 字节",
+          "details": {
+            "time": 14,
+            "reported_peak": 5,
+            "recomputed_peak": -15,
+            "arrived": [],
+            "consumed": [
+              "B-04"
+            ]
+          }
+        },
+        {
+          "code": "MOMENT_MISMATCH",
+          "message": "时刻 14 的期末占用记录为 0，独立重算为 -20",
+          "details": {
+            "time": 14,
+            "field": "level_after",
+            "reported": 0,
+            "recomputed": -20
+          }
+        },
+        {
+          "code": "SIGNATURE_MISMATCH",
+          "message": "执行记录签名与内容重算结果不一致（记录可能被改动）",
+          "details": {}
+        }
+      ],
+      "checks": {
+        "items": 11,
+        "outputs": 3,
+        "entries_observed": 12,
+        "moments_reported": 13,
+        "scores_checked": 11,
+        "arrangement_source": "provided_plan",
+        "final_A": -5,
+        "final_B": 25,
+        "final_C": 6,
+        "independent_minimum_capacity": 55
+      },
+      "recomputed_capacity": 55,
+      "reported_capacity": 55,
+      "minimum_capacity": 55,
+      "recomputed_scores": {
+        "A-01": 8,
+        "A-02": 10,
+        "A-03": -10,
+        "A-04": -5,
+        "B-01": 10,
+        "B-02": 25,
+        "B-03": 20,
+        "B-04": 25,
+        "C-02": 4,
+        "C-01": 7,
+        "C-03": 6
+      },
+      "recomputed_peaks": {
+        "0": 10,
+        "1": 41,
+        "2": 54,
+        "3": 43,
+        "4": 43,
+        "5": 55,
+        "6": 55,
+        "7": 17,
+        "8": 20,
+        "9": 23,
+        "10": 23,
+        "12": 15,
+        "14": -15
+      }
+    }
+  },
+  {
+    "case": "低报 t=5 同刻峰值",
+    "expected_code": "PEAK_UNDERREPORTED",
+    "report": {
+      "ok": false,
+      "verdict": "核对失败",
+      "failures": [
+        {
+          "code": "PEAK_UNDERREPORTED",
+          "message": "同刻峰值低报：时刻 5 记录峰值 40 字节，按“同刻到达先占空间再取用”独立重算应为 55 字节（同刻到达 25 字节，到达项 ['B-02', 'B-04']，同刻取用项 []）",
+          "details": {
+            "time": 5,
+            "reported_peak": 40,
+            "recomputed_peak": 55,
+            "arrived": [
+              "B-02",
+              "B-04"
+            ],
+            "consumed": []
+          }
+        },
+        {
+          "code": "PEAK_UNDERREPORTED",
+          "message": "记录申报容量/峰值 40 小于按实际记录重算的全局峰值 55（峰值时刻 5）",
+          "details": {
+            "reported_capacity": 40,
+            "recomputed_capacity": 55,
+            "peak_time": 5
+          }
+        },
+        {
+          "code": "SIGNATURE_MISMATCH",
+          "message": "执行记录签名与内容重算结果不一致（记录可能被改动）",
+          "details": {}
+        }
+      ],
+      "checks": {
+        "items": 11,
+        "outputs": 3,
+        "entries_observed": 11,
+        "moments_reported": 13,
+        "scores_checked": 11,
+        "arrangement_source": "provided_plan",
+        "final_A": -5,
+        "final_B": 25,
+        "final_C": 6,
+        "independent_minimum_capacity": 55
+      },
+      "recomputed_capacity": 55,
+      "reported_capacity": 40,
+      "minimum_capacity": 55,
+      "recomputed_scores": {
+        "A-01": 8,
+        "A-02": 10,
+        "A-03": -10,
+        "A-04": -5,
+        "B-01": 10,
+        "B-02": 25,
+        "B-03": 20,
+        "B-04": 25,
+        "C-02": 4,
+        "C-01": 7,
+        "C-03": 6
+      },
+      "recomputed_peaks": {
+        "0": 10,
+        "1": 41,
+        "2": 54,
+        "3": 43,
+        "4": 43,
+        "5": 55,
+        "6": 55,
+        "7": 37,
+        "8": 40,
+        "9": 43,
+        "10": 43,
+        "12": 35,
+        "14": 5
+      }
+    }
+  },
+  {
+    "case": "中间饱和值不实 A-02",
+    "expected_code": "SATURATION_MISMATCH",
+    "report": {
+      "ok": false,
+      "verdict": "核对失败",
+      "failures": [
+        {
+          "code": "SATURATION_MISMATCH",
+          "message": "样本 'A-02' 逐项累加后的交付分数不实：记录 17，按顺序加 9 并按界限 [-10, 10] 饱和后应为 10（加和 17，饱和方向 upper）",
+          "details": {
+            "id": "A-02",
+            "field": "score",
+            "reported": 17,
+            "recomputed": 10,
+            "raw_sum": 17,
+            "clamp": "upper"
+          }
+        },
+        {
+          "code": "SIGNATURE_MISMATCH",
+          "message": "执行记录签名与内容重算结果不一致（记录可能被改动）",
+          "details": {}
+        }
+      ],
+      "checks": {
+        "items": 11,
+        "outputs": 3,
+        "entries_observed": 11,
+        "moments_reported": 13,
+        "scores_checked": 11,
+        "arrangement_source": "provided_plan",
+        "final_A": -5,
+        "final_B": 25,
+        "final_C": 6,
+        "independent_minimum_capacity": 55
+      },
+      "recomputed_capacity": 55,
+      "reported_capacity": 55,
+      "minimum_capacity": 55,
+      "recomputed_scores": {
+        "A-01": 8,
+        "A-02": 10,
+        "A-03": -10,
+        "A-04": -5,
+        "B-01": 10,
+        "B-02": 25,
+        "B-03": 20,
+        "B-04": 25,
+        "C-02": 4,
+        "C-01": 7,
+        "C-03": 6
+      },
+      "recomputed_peaks": {
+        "0": 10,
+        "1": 41,
+        "2": 54,
+        "3": 43,
+        "4": 43,
+        "5": 55,
+        "6": 55,
+        "7": 37,
+        "8": 40,
+        "9": 43,
+        "10": 43,
+        "12": 35,
+        "14": 5
+      }
+    }
+  },
+  {
+    "case": "累加前值不实 A-03",
+    "expected_code": "SATURATION_MISMATCH",
+    "report": {
+      "ok": false,
+      "verdict": "核对失败",
+      "failures": [
+        {
+          "code": "SATURATION_MISMATCH",
+          "message": "样本 'A-03' 累加前饱和累计值不实：记录 0，按输出 'A' 顺序独立重算应为 10",
+          "details": {
+            "id": "A-03",
+            "field": "acc_before",
+            "reported": 0,
+            "recomputed": 10
+          }
+        },
+        {
+          "code": "SIGNATURE_MISMATCH",
+          "message": "执行记录签名与内容重算结果不一致（记录可能被改动）",
+          "details": {}
+        }
+      ],
+      "checks": {
+        "items": 11,
+        "outputs": 3,
+        "entries_observed": 11,
+        "moments_reported": 13,
+        "scores_checked": 11,
+        "arrangement_source": "provided_plan",
+        "final_A": -5,
+        "final_B": 25,
+        "final_C": 6,
+        "independent_minimum_capacity": 55
+      },
+      "recomputed_capacity": 55,
+      "reported_capacity": 55,
+      "minimum_capacity": 55,
+      "recomputed_scores": {
+        "A-01": 8,
+        "A-02": 10,
+        "A-03": -10,
+        "A-04": -5,
+        "B-01": 10,
+        "B-02": 25,
+        "B-03": 20,
+        "B-04": 25,
+        "C-02": 4,
+        "C-01": 7,
+        "C-03": 6
+      },
+      "recomputed_peaks": {
+        "0": 10,
+        "1": 41,
+        "2": 54,
+        "3": 43,
+        "4": 43,
+        "5": 55,
+        "6": 55,
+        "7": 37,
+        "8": 40,
+        "9": 43,
+        "10": 43,
+        "12": 35,
+        "14": 5
+      }
+    }
+  },
+  {
+    "case": "实际时刻偏离安排 B-03",
+    "expected_code": "RECORD_TIME_MISMATCH",
+    "report": {
+      "ok": false,
+      "verdict": "核对失败",
+      "failures": [
+        {
+          "code": "RECORD_TIME_MISMATCH",
+          "message": "样本 'B-03' 实际取用时刻 10 与所选安排槽位 12 不一致",
+          "details": {
+            "id": "B-03",
+            "actual": 10,
+            "planned": 12
+          }
+        },
+        {
+          "code": "MOMENT_MISMATCH",
+          "message": "时刻 10 的期末占用记录为 35，独立重算为 5",
+          "details": {
+            "time": 10,
+            "field": "level_after",
+            "reported": 35,
+            "recomputed": 5
+          }
+        },
+        {
+          "code": "MOMENT_MISMATCH",
+          "message": "时刻 10 的同刻取用字节记录为 8，独立重算为 38",
+          "details": {
+            "time": 10,
+            "field": "consumed_bytes",
+            "reported": 8,
+            "recomputed": 38
+          }
+        },
+        {
+          "code": "MOMENT_UNKNOWN_TIME",
+          "message": "记录报告了重算中不存在的占用时刻 12",
+          "details": {
+            "time": 12
+          }
+        },
+        {
+          "code": "SIGNATURE_MISMATCH",
+          "message": "执行记录签名与内容重算结果不一致（记录可能被改动）",
+          "details": {}
+        }
+      ],
+      "checks": {
+        "items": 11,
+        "outputs": 3,
+        "entries_observed": 11,
+        "moments_reported": 13,
+        "scores_checked": 11,
+        "arrangement_source": "provided_plan",
+        "final_A": -5,
+        "final_B": 25,
+        "final_C": 6,
+        "independent_minimum_capacity": 55
+      },
+      "recomputed_capacity": 55,
+      "reported_capacity": 55,
+      "minimum_capacity": 55,
+      "recomputed_scores": {
+        "A-01": 8,
+        "A-02": 10,
+        "A-03": -10,
+        "A-04": -5,
+        "B-01": 10,
+        "B-02": 25,
+        "B-03": 20,
+        "B-04": 25,
+        "C-02": 4,
+        "C-01": 7,
+        "C-03": 6
+      },
+      "recomputed_peaks": {
+        "0": 10,
+        "1": 41,
+        "2": 54,
+        "3": 43,
+        "4": 43,
+        "5": 55,
+        "6": 55,
+        "7": 37,
+        "8": 40,
+        "9": 43,
+        "10": 43,
+        "14": 5
+      }
+    }
+  }
+]
