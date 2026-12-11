@@ -311,6 +311,53 @@
         "measure_peak_rss",
         "main"
       ]
+    },
+    {
+      "id": "batches",
+      "path": "tokentempo/batches.py",
+      "responsibility": "Batch inputs: original samples, station windows, scoring rules and preset tokens.",
+      "entries": [
+        "Batch",
+        "BatchWindow",
+        "PresetToken",
+        "StationInput",
+        "StationRule"
+      ]
+    },
+    {
+      "id": "batch_replay",
+      "path": "tokentempo/batch_replay.py",
+      "responsibility": "Batch-scoped rounds with half-open windows, preset tokens and a used/void ledger.",
+      "entries": [
+        "replay_batches",
+        "BatchHistory"
+      ]
+    },
+    {
+      "id": "batch_central",
+      "path": "tokentempo/batch_central.py",
+      "responsibility": "Reference batch replay in one global event-time readiness order.",
+      "entries": [
+        "replay_central"
+      ]
+    },
+    {
+      "id": "batch_audit",
+      "path": "tokentempo/batch_audit.py",
+      "responsibility": "Reconcile batch firings, misses, token ledger, channels and exit delivery.",
+      "entries": [
+        "check",
+        "check_handoff",
+        "reconcile"
+      ]
+    },
+    {
+      "id": "batch_property",
+      "path": "tokentempo/batch_property.py",
+      "responsibility": "Randomized checks that every station handoff matches the central replay.",
+      "entries": [
+        "run"
+      ]
     }
   ],
   "workflows": [
@@ -487,6 +534,29 @@
         "replay",
         "buffers",
         "verify"
+      ]
+    },
+    {
+      "id": "batches",
+      "name": "按批次窗口和令牌身份回放并作废旧令牌",
+      "entry": "replay_batches",
+      "success": "出口按样本身份交付分数与时刻，令牌账本按通道批次轮次对账已用与作废",
+      "failure": "旧批令牌不得被新批消费，未发射轮次须有明确原因",
+      "verification": "python3 -m tokentempo.batch_demo",
+      "steps": [
+        "按批次独立回放轮次并核对令牌身份",
+        "按事件时刻集中回放并校验任意站间交接顺序"
+      ],
+      "module_ids": [
+        "batch_replay",
+        "batch_central",
+        "batch_audit",
+        "batches",
+        "batch_property",
+        "channels",
+        "predecessors",
+        "clock",
+        "deadlock"
       ]
     }
   ],

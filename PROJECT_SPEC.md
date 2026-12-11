@@ -43,6 +43,50 @@ budget. Validation recomputes earliest firing times and tied causes, and
 checks channel peaks, final inventory and all timeline points. Peak inventory
 includes arrivals before any simultaneous consumption.
 
+## Batch-scoped replay
+
+Stations switch batch processing independently and rounds of an old batch
+can arrive after a downstream station has opened a new batch.  A `Batch`
+declares a key and its original sample inputs; the sample position is the
+round number.  Each `StationInput` declares half-open `[open, close)` batch
+windows that do not overlap at a station, a rational scoring rule
+(`bias + sample_weight * sample + sum(weight * token score)`) and the preset
+tokens the station starts with.
+
+A token identity is `(channel, batch, round)`.  For a channel with `tokens`
+initial tokens, destination round `i` consumes position `i`: a declared
+preset token when `i < tokens`, otherwise the token emitted by source round
+`i - tokens` at arrival `source time + delay`.  A round fires at the least
+time that is inside its station window, no earlier than the last fired round
+of the same batch at that station, and no earlier than any consumed token
+arrives.  Equal-time arrival is usable; a token arriving before its own batch
+opens waits, and no batch consumes another batch's tokens.
+
+Batches are replayed independently, so an old token cannot drift into a new
+batch.  A round is `missed` with `missing_token` when a required token or the
+upstream producer does not exist, `late_token` when an input arrives at or
+after `close`, and `window_closed` when the earliest feasible time reaches
+`close` for other reasons.  A missed round advances nothing; the next round's
+order bound is the last round that actually fired.  Every firing carries the
+actual consumed tokens and the score computed from them.
+
+`replay_batches(network, batches, stations, handoff=...)` walks rounds in
+zero-token causal order, breaking only inter-station ties by the handoff
+permutation.  `replay_central` instead decides all `(batch, station, round)`
+nodes from one global event-time readiness queue.  Both produce equal
+firings, misses, ledgers and deliveries; the central replay is the reference
+for every handoff order.
+
+Exit delivery is per sample identity `(exit station, batch, round)` with the
+score and time, or an explicit miss reason.  The token ledger records every
+identity once as `used` with its consumer or `void` with one of `late`,
+`unused`, `no_window`, `no_round`.  The final reconciliation state assumes
+all declared windows close at `close` and every emitted token arrives; it
+includes the latest in-flight token.  `batch_audit.check` recomputes the
+central replay, then independently re-derives firing times, scores and miss
+reasons from the recorded tokens and reconciles channel, batch, token and
+exit records.
+
 ## Module map
 
 | Module | Responsibility |
@@ -52,6 +96,11 @@ includes arrivals before any simultaneous consumption.
 | `tokentempo/aligned.py` | Compare exact event delays between two finite deployment replays. |
 | `tokentempo/bottleneck.py` | Validate a concrete cycle witness independently from the cycle enumerator. |
 | `tokentempo/buffers.py` | Audit channel inventory, counting arrivals before any simultaneous consumption. |
+| `tokentempo/batch_audit.py` | Reconcile batch firings, misses, token ledger, channels and exit delivery against the central replay. |
+| `tokentempo/batch_central.py` | Reference batch replay in global event-time readiness order. |
+| `tokentempo/batch_property.py` | Randomized checks that every station handoff matches the central replay. |
+| `tokentempo/batch_replay.py` | Batch-scoped rounds with half-open windows, preset tokens and voided-token ledger. |
+| `tokentempo/batches.py` | Batch inputs: original samples, station windows, scoring rules and preset tokens. |
 | `tokentempo/channels.py` | Named delayed dependence with initial available tokens. |
 | `tokentempo/clock.py` | Rational time coordinates for exact cycle and replay comparisons. |
 | `tokentempo/components.py` | Find strongly connected components before feedback-cycle analysis. |

@@ -37,6 +37,10 @@
       "command": "python3 -m tokentempo.demo ratio"
     },
     {
+      "workflow_id": "batches",
+      "command": "python3 -m tokentempo.batch_demo"
+    },
+    {
       "workflow_id": "benchmark-pipeline",
       "command": "python3 -m tokentempo.benchmark pipeline --rounds 12 --repeats 2"
     },

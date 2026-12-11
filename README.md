@@ -36,6 +36,41 @@ print(throughput(network).period_floor)
 | `python3 -m tokentempo.demo buffers` | 同一时刻先到后取且期末库存守恒 |
 | `python3 -m tokentempo.demo limits` | 前缀保持可复算且未扫描时周期保持未定 |
 | `python3 -m tokentempo.demo ratio` | 精确有理周期有可复算的相位证书，临界区域覆盖全部同周期反馈通道 |
+| `python3 -m tokentempo.batch_demo` | 出口按样本身份交付，令牌按通道批次轮次对账且任意站间交接顺序结果一致 |
+
+## Batch-scoped replay
+
+When stations switch batches independently, coordinate each batch's rounds,
+original samples and input scores with the existing channel delay and token
+round rule:
+
+```python
+from fractions import Fraction
+from tokentempo import (Batch, BatchWindow, Channel, Network, PresetToken,
+                        StationInput, StationRule, replay_batches)
+
+network = Network(('lookup', 'rank'), (
+    Channel('request', 'lookup', 'rank', Fraction(1, 2), 1),
+    Channel('credit', 'rank', 'lookup', Fraction(1, 3), 1),
+))
+batches = (Batch('b1', (2, 3, 5)), Batch('b2', (7, 11, 13)))
+stations = (
+    StationInput('lookup', (BatchWindow('b1', 0, 3), BatchWindow('b2', 5, 9)),
+                 StationRule('lookup', weights=(('credit', Fraction(1, 4)),), bias=1),
+                 (PresetToken('credit', 'b1', 0, 0, 3),
+                  PresetToken('credit', 'b2', 0, 4, 100))),
+    StationInput('rank', (BatchWindow('b1', 0, 3), BatchWindow('b2', 5, 7)),
+                 StationRule('rank', weights=(('request', 3),), bias=-1),
+                 (PresetToken('request', 'b1', 0, 0, 5),
+                  PresetToken('request', 'b2', 0, 0, 17))),
+)
+history = replay_batches(network, batches, stations)
+print(history.delivery)       # score and time per (exit station, batch, round)
+print(history.voided)         # late, unused, no_window and no_round tokens
+```
+
+`python3 -m tokentempo.batch_demo` runs the same model, checks it against
+`replay_central` and audits every station handoff order.
 
 ## Replay and inventory benchmark
 
