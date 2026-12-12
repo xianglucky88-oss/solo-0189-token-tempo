@@ -36,6 +36,10 @@ print(throughput(network).period_floor)
 | `python3 -m tokentempo.demo buffers` | 同一时刻先到后取且期末库存守恒 |
 | `python3 -m tokentempo.demo limits` | 前缀保持可复算且未扫描时周期保持未定 |
 | `python3 -m tokentempo.demo ratio` | 精确有理周期有可复算的相位证书，临界区域覆盖全部同周期反馈通道 |
+| `python3 -m tokentempo.batch_demo classify` | 最少启用路径达到全批按期概率，且更少名单均已证不可达 |
+| `python3 -m tokentempo.batch_demo unreachable` | 门槛不可达时报告启用全部候补后的精确概率 |
+| `python3 -m tokentempo.batch_demo service` | 实际到达下区分早报、迟报、错类与超期未定 |
+| `python3 -m tokentempo.batch_demo before` | 分数未全部到达前即可确定类别并给出首次可交付时刻 |
 
 ## Replay and inventory benchmark
 
@@ -72,3 +76,25 @@ python3 -m tokentempo.journal_demo fan-in verify < /tmp/tempo.xml
 Applications can use `journal_export.write_journal` and
 `journal_check.inspect_journal` with a binary file-like object and an
 existing network and release plan.
+
+## Early batch classification and path planning
+
+A calibrated batch shares one score threshold. Each sample's class may be fixed
+before all of its score components arrive, as long as the undelivered
+components cannot change it inside their declared intervals. Components are
+delivered by the earliest enabled path; fault domains fail whole-batch and
+independently with exact rational probabilities. The planner reports the
+smallest candidate list whose whole-batch on-time probability meets the target,
+or reports the batch unreachable with the exact probability of enabling every
+candidate.
+
+```sh
+python3 -m tokentempo.batch_demo classify
+python3 -m tokentempo.batch_cli plan batch.json
+```
+
+`batch_cli` also exposes `probability` and `service` modes. The service mode
+takes the actual per-path arrival record and the published categories with
+their first moments, and separates early or late moment reports from wrong
+categories, decidable samples that were never published, and overdue-undecided
+samples.

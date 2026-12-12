@@ -311,6 +311,122 @@
         "measure_peak_rss",
         "main"
       ]
+    },
+    {
+      "id": "scoring",
+      "path": "tokentempo/scoring.py",
+      "responsibility": "Exact score intervals and robust early positive/negative judgement.",
+      "entries": [
+        "Component",
+        "Sample",
+        "Batch",
+        "Judgement",
+        "judge",
+        "total",
+        "POSITIVE",
+        "NEGATIVE"
+      ]
+    },
+    {
+      "id": "availability",
+      "path": "tokentempo/availability.py",
+      "responsibility": "Independent fault domains with exact rational availability.",
+      "entries": [
+        "Domain",
+        "Availability",
+        "FailureMode"
+      ]
+    },
+    {
+      "id": "delivery",
+      "path": "tokentempo/delivery.py",
+      "responsibility": "First-copy delivery over enabled paths and per-sample decision moments.",
+      "entries": [
+        "Path",
+        "Paths",
+        "Decision",
+        "evaluate",
+        "probability",
+        "deadline_of",
+        "model"
+      ]
+    },
+    {
+      "id": "deployment",
+      "path": "tokentempo/deployment.py",
+      "responsibility": "Minimum-size candidate path search with a minimality proof.",
+      "entries": [
+        "Target",
+        "Choice",
+        "Plan",
+        "search",
+        "minimal",
+        "plan"
+      ]
+    },
+    {
+      "id": "service",
+      "path": "tokentempo/service.py",
+      "responsibility": "Serve a real batch from observed path arrivals.",
+      "entries": [
+        "serve",
+        "decide",
+        "normalise",
+        "first_deliveries",
+        "Publication",
+        "publications"
+      ]
+    },
+    {
+      "id": "audit",
+      "path": "tokentempo/audit.py",
+      "responsibility": "Reconcile published categories and first moments against arrivals.",
+      "entries": [
+        "Finding",
+        "compare",
+        "report",
+        "deadline_audit",
+        "replay_deadlines",
+        "reconcile",
+        "CORRECT",
+        "WRONG_CATEGORY",
+        "EARLY",
+        "LATE",
+        "MISSED",
+        "MISSED_LATE",
+        "WITHHELD"
+      ]
+    },
+    {
+      "id": "batch_cases",
+      "path": "tokentempo/batch_cases.py",
+      "responsibility": "Reproducible calibrated batch, paths and fault domains.",
+      "entries": [
+        "batch",
+        "service_batch",
+        "paths",
+        "candidates",
+        "availability"
+      ]
+    },
+    {
+      "id": "batch_cli",
+      "path": "tokentempo/batch_cli.py",
+      "responsibility": "JSON planning, probability and service/audit commands.",
+      "entries": [
+        "main",
+        "plan_document",
+        "probability_document",
+        "service_document"
+      ]
+    },
+    {
+      "id": "batch_demo",
+      "path": "tokentempo/batch_demo.py",
+      "responsibility": "Demonstrate planning, unreachable report and service audit offline.",
+      "entries": [
+        "run"
+      ]
     }
   ],
   "workflows": [
@@ -487,6 +603,47 @@
         "replay",
         "buffers",
         "verify"
+      ]
+    },
+    {
+      "id": "batch-classify",
+      "name": "从分站校准批提前判类并选最少启用路径",
+      "entry": "plan",
+      "success": "最少启用名单达标且所有更少名单均低于门槛",
+      "failure": "门槛不可达时须报告启用全部候补后的精确概率",
+      "verification": "python3 -m tokentempo.batch_demo classify",
+      "steps": [
+        "按区间与阈值提前判定每个样本类别",
+        "枚举故障域组合求全批按期概率",
+        "按规模递增搜索最少启用名单"
+      ],
+      "module_ids": [
+        "scoring",
+        "availability",
+        "delivery",
+        "deployment",
+        "batch_cases",
+        "batch_demo"
+      ]
+    },
+    {
+      "id": "batch-service",
+      "name": "按实际到达交付类别与首次可交付时刻",
+      "entry": "serve",
+      "success": "超期未定单列且审计能区分早报迟报与漏发",
+      "failure": "已公布类别正确但首次可交付时刻报早或报迟仍须识别",
+      "verification": "python3 -m tokentempo.batch_demo service",
+      "steps": [
+        "用实际路径到达重算首次可交付时刻",
+        "对照已公布记录生成复盘分类",
+        "保留原有仅核对发射期限的回放"
+      ],
+      "module_ids": [
+        "service",
+        "audit",
+        "scoring",
+        "delivery",
+        "batch_demo"
       ]
     }
   ],

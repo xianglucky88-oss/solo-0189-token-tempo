@@ -43,6 +43,22 @@
     {
       "workflow_id": "benchmark-fan-in",
       "command": "python3 -m tokentempo.benchmark fan-in --rounds 12 --repeats 2"
+    },
+    {
+      "workflow_id": "batch-classify",
+      "command": "python3 -m tokentempo.batch_demo classify"
+    },
+    {
+      "workflow_id": "batch-unreachable",
+      "command": "python3 -m tokentempo.batch_demo unreachable"
+    },
+    {
+      "workflow_id": "batch-service",
+      "command": "python3 -m tokentempo.batch_demo service"
+    },
+    {
+      "workflow_id": "batch-before",
+      "command": "python3 -m tokentempo.batch_demo before"
     }
   ]
 }

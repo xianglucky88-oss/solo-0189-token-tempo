@@ -84,6 +84,15 @@ includes arrivals before any simultaneous consumption.
 | `tokentempo/benchmark_cases.py` | Provide reproducible sparse and dense rational replay workloads. |
 | `tokentempo/replay_audit.py` | Check complete history and inventory against an independent recurrence and token counts. |
 | `tokentempo/benchmark.py` | Measure complete replay and inventory on reproducible workloads with output checks. |
+| `tokentempo/scoring.py` | Exact score intervals and robust early positive/negative judgement. |
+| `tokentempo/availability.py` | Independent fault domains with exact rational availability. |
+| `tokentempo/delivery.py` | First-copy delivery over enabled paths and per-sample decision moments. |
+| `tokentempo/deployment.py` | Minimum-size candidate path search with a minimality proof. |
+| `tokentempo/service.py` | Serve a real batch from observed path arrivals. |
+| `tokentempo/audit.py` | Reconcile published categories and first moments against arrivals. |
+| `tokentempo/batch_cases.py` | Reproducible calibrated batch, paths and fault domains. |
+| `tokentempo/batch_cli.py` | JSON planning, probability and service/audit commands. |
+| `tokentempo/batch_demo.py` | Demonstrate planning, unreachable report and service audit offline. |
 
 ## Offline XML replay journal
 
@@ -101,3 +110,55 @@ causes using the standard replay verifier. The verified window records
 follow document order. The offline workflow publishes only after the
 entire journal has passed. Syntax failures and contradictions in a
 well-formed journal have separate exit codes.
+
+## Early classification of calibrated batches
+
+A batch is a set of samples that share one threshold. Each sample carries score
+components with a declared lower and upper bound and, once measured, an exact
+value. A component may be carried by several delivery paths. Enabling a path
+from the candidate list costs one item; a component is delivered by the
+earliest enabled path that is available for the whole batch, at the item's
+release moment plus that path's delay, and only the first received copy counts.
+Releases keep the ordinary per-station round convention, so an item's release
+moment is `Release.at(index)`.
+
+A sample is classified from the components delivered so far. Undelivered
+components may take any value inside their declared intervals. The class is
+positive when the smallest consistent total reaches the threshold and negative
+when the largest consistent total is strictly below it; any overlap leaves the
+sample undecided. A class may be delivered early only when no assignment of the
+remaining intervals can change it. In particular a sample can be decidable at
+its release moment, before any component arrives.
+
+Fault domains group paths that fail together: every path in a domain is
+available for the whole batch or unavailable for the whole batch, and each
+domain fails independently with a given rational probability. The whole-batch
+on-time probability is the exact sum, over failure combinations, of the modes
+in which every sample is decided by its deadline. Enabling paths never changes
+the sample deadlines.
+
+The planner reports a candidate list whose whole-batch probability reaches the
+required threshold and whose size is minimal: subsets are tried in increasing
+size, and every strictly smaller candidate list is reported with its exact
+probability below the threshold. If no list reaches the threshold, the planner
+reports the batch as unreachable together with the exact probability of
+enabling every candidate. The service pass replaces modelled arrivals with an
+actual arrival record and reports each sample's category and first deliverable
+moment; samples that are never decided are listed separately from samples
+decided after their deadline.
+
+The after-action audit receives the input list, the actual enabled list and the
+raw per-path arrivals independently. It recomputes every category and first
+moment and flags a correct category whose first moment was reported early or
+late, a wrong category, a decidable sample that was never published, and an
+overdue-undecided sample kept apart from a decidable one that was skipped. The
+existing firing-deadline replay check remains available unchanged for reviews
+that only compare scheduled fire times.
+
+For on-call review the arrival audit also runs the ordinary firing-deadline
+replay check on the same samples: each calibrated sample is pinned to its
+`(station, round)` label and resolved deadline, and `deadlines.violations`
+reports any sample whose actual firing time exceeded that deadline. The full
+reconciliation accepts a batch only when that replay check and the
+arrival-based findings both pass. A reviewer that only needs the scheduled fire
+times can call the replay check on its own.
