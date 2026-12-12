@@ -2,6 +2,11 @@
 from .history import History
 from .journal_xml import JournalContent, read_windows
 from .verify import verify
+from .journal_stream import (
+    StreamVerifier,
+    verify_stream as inspect_stream,
+    verify_stream as stream_inspect_journal,
+)
 
 
 def inspect_journal(network, source, releases=None, *, max_events=100000):
@@ -25,3 +30,18 @@ def inspect_journal(network, source, releases=None, *, max_events=100000):
     if not verify(network, history, releases):
         raise JournalContent('journal disagrees with the earliest firing times or critical causes')
     return windows
+
+
+def inspect_journal_stream(network, source, releases=None, *, rounds=None, span=None,
+                           chunk_size=4096, **kwargs):
+    """Streaming counterpart of :func:`inspect_journal`.
+
+    Feeds a binary source in chunks, confirms contiguous windows as soon as
+    their causal history and tied causes reconcile, and returns a
+    :class:`~tokentempo.journal_stream.StreamResult`.  The typed streaming
+    errors distinguish truncation, format, coverage, contradiction and
+    missing-basis failures.
+    """
+    return inspect_stream(network, source, releases, rounds=rounds, span=span,
+                          chunk_size=chunk_size, **kwargs)
+

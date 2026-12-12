@@ -18,8 +18,43 @@ def main():
     write.add_argument('--rounds', type=int, default=12)
     write.add_argument('--window', type=int, default=4)
     modes.add_parser('verify')
+
+    stream = modes.add_parser('stream',
+                              help='stream-verify stdin, confirming contiguous windows early')
+    stream.add_argument('--rounds', type=int, default=12)
+    stream.add_argument('--chunk', type=int, default=4096)
+    stream.add_argument('--byte', action='store_true')
+    stream.add_argument('--batch-id', default=None)
+    stream.add_argument('--progress', action='store_true')
+
+    handoff = modes.add_parser('handoff',
+                               help='run the batch/archive/takeover walkthrough')
+    handoff.add_argument('--rounds', type=int, default=12)
+    handoff.add_argument('--window', type=int, default=4)
+    handoff.add_argument('--handoff-rounds', type=int, default=8)
+    handoff.add_argument('--byte', action='store_true')
+    handoff.add_argument('--batch-id', default=None)
+    handoff.add_argument('--bad', choices=('none', 'batch', 'archive-id',
+                                           'archive-coverage'), default='none')
+
     args = parser.parse_args()
     network, releases = CASES[args.case]()
+
+    if args.command == 'stream':
+        from .journal_stream_demo import run_verify
+        stream_args = argparse.Namespace(
+            case=args.case, rounds=args.rounds, chunk=args.chunk, byte=args.byte,
+            batch_id=args.batch_id, progress=args.progress)
+        raise SystemExit(run_verify(stream_args))
+
+    if args.command == 'handoff':
+        from .journal_stream_demo import run_handoff_demo
+        handoff_args = argparse.Namespace(
+            case=args.case, rounds=args.rounds, window=args.window,
+            handoff_rounds=args.handoff_rounds, byte=args.byte,
+            batch_id=args.batch_id, bad=args.bad)
+        raise SystemExit(run_handoff_demo(handoff_args))
+
     try:
         if args.command == 'write':
             history = replay(network, args.rounds, releases)

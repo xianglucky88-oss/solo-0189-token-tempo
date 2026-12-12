@@ -84,6 +84,10 @@ includes arrivals before any simultaneous consumption.
 | `tokentempo/benchmark_cases.py` | Provide reproducible sparse and dense rational replay workloads. |
 | `tokentempo/replay_audit.py` | Check complete history and inventory against an independent recurrence and token counts. |
 | `tokentempo/benchmark.py` | Measure complete replay and inventory on reproducible workloads with output checks. |
+| `tokentempo/journal_stream.py` | Incremental byte parser, out-of-order window session, contiguous causal confirmation, five-class failure taxonomy and pending-event peak accounting. |
+| `tokentempo/journal_handoff.py` | Stable batch identity, cursor/handoff JSON bundle, archive prefix addressed by window, registry and validated takeover. |
+| `tokentempo/journal_streaming.py` | One-import re-export of the streaming and handoff public API. |
+| `tokentempo/journal_stream_demo.py` | Streaming verify and handoff walkthrough CLI with distinct exit codes. |
 
 ## Offline XML replay journal
 
@@ -101,3 +105,59 @@ causes using the standard replay verifier. The verified window records
 follow document order. The offline workflow publishes only after the
 entire journal has passed. Syntax failures and contradictions in a
 well-formed journal have separate exit codes.
+
+## Streaming XML journal and batch handoff
+
+The streaming layer (`journal_stream`, `journal_handoff`) keeps the same
+journal grammar and independent recurrence but removes the wait for EOF.
+
+- A `StreamVerifier` is bound to one immutable `Network`, release mapping and
+  declared span `[span_first, span_stop)`; the event capacity is
+  `stations * span_rounds`. `feed(bytes)` drives a non-final expat parser so
+  tags, attribute values and UTF-8 sequences may be split at arbitrary byte
+  boundaries; completed `window` records are decoded as units. `submit_window`
+  accepts a parsed window, mapping or single-window XML fragment for
+  out-of-order delivery.
+- Accepted windows are stored by round. Confirmation walks the contiguous
+  boundary `cursor` from `span_first` (or the takeover cursor), recomputing
+  each round in zero-delay topological order with an overlay of rounds inside
+  the window. A window confirms only when every submitted time equals the
+  least bound and the submitted cause set equals the full tied set; confirmed
+  windows are emitted in round order via callback/queue. A mismatch raises
+  `ContentContradiction` at the earliest `(round, station)` (round ascending,
+  then configured station order) with `expected_time` and every expected
+  cause; the offending window is voided and its events leave the pending set.
+- Failure classes are distinct: `TruncatedJournal` (premature EOF / partial
+  token or UTF-8), `JournalFormatError` (XML or schema/lexical violations),
+  `CoverageError` (missing round/station, duplicate identity, unknown station,
+  out-of-span or cursor-crossing ranges), `ContentContradiction`, and
+  `MissingBasis` (recurrence history outside the confirmed/archive prefix).
+  The strict `verify_stream` wrapper finishes the parser and then requires
+  full span coverage; interactive sessions may reject and later accept a
+  corrected resend.
+- Pending accounting keys events by `(round, station)`: a complete coverage-
+  valid window adds all its events once; confirmation or voiding removes
+  them; duplicate deliveries and rejected records add nothing; partial parser
+  windows never exist. `Progress` exposes per-batch/round/station receive
+  and confirm sets, `pending_events`, `peak_pending_events` (high-water mark,
+  never above capacity), status and the issue audit log; listeners receive
+  snapshots.
+- Handoff bundles (`Handoff`, JSON codec) bind `batch_id`, a canonical content
+  digest of network/releases/span, the exclusive confirmed cursor, archive
+  id/coverage/digest and at most `max(1, max channel tokens)` attached recent
+  rounds. `ArchivePrefix` holds the confirmed original prefix and rereads
+  windows by range/round; `HandoffRegistry` keeps batch records and archives
+  in process. `takeover` recomputes the config digest, checks the registry
+  record when shared, resolves and validates the archive identity/coverage/
+  digest and verifies attached records against the archive, seeding the
+  successor's recurrence store without re-emitting old windows. Any mismatch
+  raises `HandoffRejected`; the issuing session and registry record are
+  untouched and remain valid. The successor receive range is
+  `[cursor, span_stop)`; windows at or before the cursor or outside the span
+  are rejected with coverage problems and a corrected window may be sent
+  after the gap is filled.
+- The legacy `journal_check.inspect_journal` whole-file path and the existing
+  `journal_demo write/verify` commands remain supported; `journal_stream_demo`
+  and the `journal_demo stream/handoff` subcommands provide the streaming CLI
+  with exit codes 2/3/4/5/6/7 for format/truncation/coverage/contradiction/
+  missing-basis/handoff rejection.
